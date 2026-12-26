@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Ficha de hóspedes Zion</title>
-<meta name="claude:search" content="Protótipo de ficha de hóspedes online do condomínio Zion Residence. O proprietário gera o link da estadia, o hóspede preenche pessoas, documentos e carro, e o zelador vê chegadas, saídas e vagas. Cada apartamento é cadastrado com suas vagas. Fundo branco com azul-mar e amarelo-areia. Também: check-in de condomínio, controle de portaria.">
+<meta name="claude:search" content="Protótipo de ficha de hóspedes online do condomínio Zion Residence. O proprietário gera o link da estadia, o hóspede preenche pessoas, documentos e carro, e o zelador vê chegadas, saídas e vagas. Cada morador cadastra apartamento, vaga e contatos. Fundo branco com azul-mar e amarelo-areia. Também: check-in de condomínio, controle de portaria.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <style>
@@ -72,7 +72,7 @@ footer{padding:16px max(4vw,16px);border-top:1px solid var(--line);font-size:14p
 @media(max-width:860px){#hospede,.two,.desk,.top{grid-template-columns:minmax(0,1fr)}.stay>div{position:static;min-height:0}.stay svg{margin-top:-20px}}
 @media(max-width:480px){.f{grid-template-columns:60px minmax(0,1fr)}.f>button{grid-column:2;justify-self:start}}
 </style></head><body>
-<header><b>Zion Residence</b><nav id="nav"><a href="#hospede">Hóspede</a><a href="#proprietario">Proprietário</a><a href="#zelador">Zelador</a><a href="#apartamentos">Apartamentos</a></nav></header>
+<header><b>Zion Residence</b><nav id="nav"><a href="#hospede">Hóspede</a><a href="#proprietario">Proprietário</a><a href="#zelador">Zelador</a><a href="#apartamentos">Cadastro</a></nav></header>
 
 <main id="hospede">
  <div class="stay"><div><div class="in"><h1>Sua estadia no Zion</h1><p>Preencha antes de viajar. A portaria já vai saber quem chega e qual carro entra na garagem.</p><dl id="stay"></dl></div>
@@ -98,8 +98,8 @@ footer{padding:16px max(4vw,16px);border-top:1px solid var(--line);font-size:14p
 <main id="zelador" class="page" hidden><div class="top"><div><h1 id="day"></h1><p id="tot" class="soft" style="margin-top:8px"></p></div><label>Buscar<input type="search" id="q" placeholder="Placa, nome, apartamento ou vaga"></label></div>
  <div class="desk"><div id="lists"></div><section><h2 style="margin-bottom:10px">Garagem agora</h2><div id="garage"></div></section></div></main>
 
-<main id="apartamentos" class="page" hidden><h1 style="margin-bottom:32px">Apartamentos e vagas</h1><div class="two">
- <form id="af" novalidate><h2 id="ah">Cadastrar apartamento</h2><div class="row"><label>Apartamento<input id="aap" autocomplete="off"></label><label>Vaga <small>(se tiver mais de uma, separe por vírgula)</small><input id="avg" autocomplete="off"></label></div><div class="row"><label>Proprietário<input id="adono" autocomplete="off"></label><label>Telefone<input id="atel" type="tel" autocomplete="off"></label></div><p id="aerr" class="err" role="alert"></p><div><button class="go">Salvar apartamento</button> <button type="button" id="acancel" hidden>Cancelar</button></div></form>
+<main id="apartamentos" class="page" hidden><h1 style="margin-bottom:32px">Cadastro de moradores</h1><div class="two">
+ <form id="af" novalidate><h2 id="ah">Cadastre seu apartamento</h2><label>Seu nome<input id="adono" autocomplete="off"></label><div class="row"><label>Número do apartamento<input id="aap" autocomplete="off"></label><label>Número da vaga<input id="avg" autocomplete="off"></label></div><p class="soft">Se tiver mais de uma vaga, separe por vírgula.</p><label>Seu telefone<input id="atel" autocomplete="off" type="tel"></label><h3 style="margin-top:14px">Contato de emergência</h3><div class="row"><label>Nome<input id="aen" autocomplete="off"></label><label>Telefone<input id="aet" autocomplete="off" type="tel"></label></div><h3 style="margin-top:14px">Quem cuida do apartamento</h3><p class="soft">Opcional. Preencha se outra pessoa faz a limpeza ou recebe os hóspedes.</p><div class="row"><label>Limpeza<input id="aln" autocomplete="off" placeholder="Nome"></label><label>Telefone da limpeza<input id="alt" autocomplete="off" type="tel"></label></div><div class="row"><label>Check-in e check-out<input id="acn" autocomplete="off" placeholder="Nome"></label><label>Telefone do check-in<input id="act" autocomplete="off" type="tel"></label></div><p id="aerr" class="err" role="alert"></p><div><button class="go">Salvar cadastro</button> <button type="button" id="acancel" hidden>Cancelar</button></div></form>
  <section><h2 style="margin-bottom:12px">Cadastrados</h2><div id="alist"></div></section></div></main>
 
 <footer>Protótipo com dados fictícios. O que você digitar fica só neste navegador. <button class="txt" id="reset" style="min-height:0;padding:0">Voltar aos exemplos</button></footer>
@@ -116,12 +116,14 @@ const seed=()=>[
 {id:'d',ap:'403',vg:'16',i:iso(-1),o:iso(5),dono:'Helena Prado',dt:'(12) 5555-0104',st:'dentro',h:'19:00',g:[P('Joana Freire','RG 00.000.006-0','(31) 5555-0160'),P('Davi Freire','RG 00.000.007-0'),P('Nina Freire','RG 00.000.008-0'),P('Paulo Rocha','RG 00.000.009-0','(31) 5555-0161')],c:{p:'QRS7F89',m:'Jeep Renegade',c:'Branco'}},
 {id:'e',ap:'205',vg:'9',i:iso(2),o:iso(6),dono:'Marcos Teles',dt:'(12) 5555-0121',st:'pronta',h:'11:00',g:[P('Tomás Vidal','RG 00.000.010-0','(21) 5555-0170'),P('Clara Vidal','RG 00.000.011-0','(21) 5555-0171')],c:null}];
 const seedA=()=>[['102','2','Sônia Brandt','(12) 5555-0133'],['201','5','Marcos Teles','(12) 5555-0121'],['205','9','Marcos Teles','(12) 5555-0121'],['304','12','Helena Prado','(12) 5555-0104'],['403','16','Helena Prado','(12) 5555-0104']].map(([ap,vg,dono,dt])=>({ap,vg,dono,dt}));
+const EX={102:['Rui Brandt','(12) 5555-0180'],201:['Aline Teles','(12) 5555-0181','Cida Ramos','(12) 5555-0182','Cida Ramos','(12) 5555-0182'],205:['Aline Teles','(12) 5555-0181','Cida Ramos','(12) 5555-0182'],304:['Igor Prado','(12) 5555-0183','','','Leandro Pires','(12) 5555-0184'],403:['Igor Prado','(12) 5555-0183','Vera Nunes','(12) 5555-0185','Leandro Pires','(12) 5555-0184']};
+const XK=['en','et','ln','lt','cn','ct'];
 let A,was='',F,cur='a',G=[P('','')];
 const KEY='zion-fichas-1';
 try{F=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!Array.isArray(F))F=seed();
 try{A=JSON.parse(localStorage.getItem(KEY+'-aptos'))}catch{}
-if(!Array.isArray(A))A=seedA();
+if(!Array.isArray(A))A=seedA().map(a=>({...a,...Object.fromEntries(XK.map((k,i)=>[k,EX[a.ap][i]||'']))}));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(F));localStorage.setItem(KEY+'-aptos',JSON.stringify(A))}catch{}};
 const get=()=>F.find(f=>f.id===cur)||F[0];
 const people=n=>n+(n===1?' pessoa':' pessoas');
@@ -144,10 +146,12 @@ function fill(f){
 }
 const text=f=>`Zion Residence, apartamento ${f.ap}\nEntrada ${br(f.i)}${f.h?' às '+f.h:''}, saída ${br(f.o)}\nVaga ${f.vg}: ${f.c?`${f.c.m} ${f.c.c}, placa ${f.c.p}`:'sem carro'}\n${people(f.g.length)}: ${f.g.map(g=>g.n).join(', ')}\nResponsável: ${f.g[0]?.n||''} ${f.g[0]?.t||''}`;
 
+const care=a=>[['Check-in e check-out',a?.cn,a?.ct],['Limpeza',a?.ln,a?.lt],['Emergência',a?.en,a?.et]].filter(x=>x[1]).map(x=>`${x[0]}: ${E(x[1])}, ${E(x[2])}`).join('<br>');
 function card(f,act){
+ const own=care(A.find(a=>a.ap===f.ap));
  const w=f.st==='espera',n=f.g[0]?.n;
  return `<div class="f"><strong>${E(f.ap)}</strong><div>${w?`<span class="wait">Ficha ainda não preenchida</span><br>Proprietário: ${E(f.dono)}, ${E(f.dt)}`:`<b>${E(n)}</b>, ${people(f.g.length)}<br>${f.c?`<span class="plate">${E(f.c.p)}</span> ${E(f.c.m)} ${E(f.c.c)}, vaga ${E(f.vg)}`:'Sem carro'}`}<br><span class="soft">${br(f.i)} a ${br(f.o)}${f.h&&f.st==='pronta'?', chega às '+E(f.h):''}</span></div>${act&&!w?`<button data-act="${E(f.id)}">${act}</button>`:'<span></span>'}
- ${w?'':`<details><summary>Ver hóspedes e documentos</summary><ul class="rules">${f.g.map(g=>`<li>${E(g.n)}, ${E(g.d)}${g.t?', '+E(g.t):''}</li>`).join('')}</ul><p>Proprietário: ${E(f.dono)}, ${E(f.dt)}</p></details>`}</div>`;
+ <details><summary>${w?'Ver contatos':'Ver hóspedes e contatos'}</summary>${w?'':`<ul class="rules">${f.g.map(g=>`<li>${E(g.n)}, ${E(g.d)}${g.t?', '+E(g.t):''}</li>`).join('')}</ul><p>Proprietário: ${E(f.dono)}, ${E(f.dt)}</p>`}<p>${own}</p></details></div>`;
 }
 function desk(){
  const t=iso(0),nq=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nq($('q').value.trim());
@@ -171,9 +175,9 @@ function info(){const a=A.find(x=>x.ap===$('oapto').value);$('oinfo').textConten
 function aptos(){
  A.sort((a,b)=>a.ap.localeCompare(b.ap,'pt',{numeric:true}));
  const v=$('oapto').value;$('oapto').innerHTML='<option value="">Escolha</option>'+A.map(a=>`<option value="${E(a.ap)}">${E(a.ap)}</option>`).join('');$('oapto').value=A.some(a=>a.ap===v)?v:'';info();
- $('alist').innerHTML=A.map(a=>`<div class="f"><strong>${E(a.ap)}</strong><div><b>Vaga ${E(a.vg)}</b><br>${E(a.dono)}<br><span class="soft">${E(a.dt)}</span></div><button data-ed="${E(a.ap)}">Editar</button></div>`).join('')||'<p>Nenhum apartamento cadastrado.</p>';
+ $('alist').innerHTML=A.map(a=>`<div class="f"><strong>${E(a.ap)}</strong><div><b>Vaga ${E(a.vg)}</b><br>${E(a.dono)}<br>${E(a.dt)}<p class="soft" style="margin-top:6px">${care(a)}</p></div><button data-ed="${E(a.ap)}">Editar</button></div>`).join('')||'<p>Nenhum apartamento cadastrado.</p>';
 }
-const edit=a=>{was=a?a.ap:'';$('ah').textContent=a?'Editar apartamento '+a.ap:'Cadastrar apartamento';$('acancel').hidden=!a;$('aap').value=a?.ap||'';$('avg').value=a?.vg||'';$('adono').value=a?.dono||'';$('atel').value=a?.dt||'';$('aerr').textContent=''};
+const edit=a=>{was=a?a.ap:'';$('ah').textContent=a?'Editar apartamento '+a.ap:'Cadastre seu apartamento';$('acancel').hidden=!a;$('aap').value=a?.ap||'';$('avg').value=a?.vg||'';$('adono').value=a?.dono||'';$('atel').value=a?.dt||'';XK.forEach(k=>$('a'+k).value=a?.[k]||'');$('aerr').textContent=''};
 const V=['hospede','proprietario','zelador','apartamentos'];
 function route(){
  const v=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];
@@ -211,18 +215,19 @@ $('lists').onclick=e=>{const f=F.find(x=>x.id===e.target.dataset.act);if(!f)retu
 $('q').oninput=desk;
 $('oapto').onchange=info;
 $('acancel').onclick=()=>edit();
-$('alist').onclick=e=>{const a=A.find(x=>x.ap===e.target.dataset.ed);if(a){clear($('af'));edit(a);$('aap').focus()}};
+$('alist').onclick=e=>{const a=A.find(x=>x.ap===e.target.dataset.ed);if(a){clear($('af'));edit(a);$('adono').focus()}};
 $('af').onsubmit=e=>{e.preventDefault();clear($('af'));$('aerr').textContent='';
- const m=['aap','avg','adono','atel'].filter(i=>!$(i).value.trim());if(m.length)return bad(m,'Preencha todos os campos.','aerr');
+ const m=['adono','aap','avg','atel','aen','aet'].filter(i=>!$(i).value.trim());if(m.length)return bad(m,'Preencha seus dados e o contato de emergência.','aerr');
+ for(const[x,y]of[['aln','alt'],['acn','act']]){const e=[x,y].filter(i=>!$(i).value.trim());if(e.length===1)return bad(e,'Informe o nome e o telefone de quem cuida do apartamento.','aerr')}
  const ap=$('aap').value.trim(),vs=vagas($('avg').value),rest=A.filter(a=>a.ap!==was);
  if(!vs.length)return bad(['avg'],'Informe a vaga.','aerr');
  if(rest.some(a=>a.ap===ap))return bad(['aap'],`O apartamento ${ap} já está cadastrado.`,'aerr');
  const o=rest.find(a=>vagas(a.vg).some(v=>vs.includes(v)));if(o)return bad(['avg'],`Essa vaga já é do apartamento ${o.ap}.`,'aerr');
- const n={ap,vg:[...new Set(vs)].join(', '),dono:$('adono').value.trim(),dt:$('atel').value.trim()};
+ const n={ap,vg:[...new Set(vs)].join(', '),dono:$('adono').value.trim(),dt:$('atel').value.trim(),...Object.fromEntries(XK.map(k=>[k,$('a'+k).value.trim()]))};
  F.forEach(f=>{if(was&&f.ap===was&&f.st!=='saiu')Object.assign(f,n)});A=[...rest,n];edit();save();route()};
-$('reset').onclick=()=>{F=seed();A=seedA();cur='a';edit();save();fill(get());route()};
+$('reset').onclick=()=>{F=seed();A=seedA().map(a=>({...a,...Object.fromEntries(XK.map((k,i)=>[k,EX[a.ap][i]||'']))}));cur='a';edit();save();fill(get());route()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
-const IDS=['placa','modelo','cor','hora','oapto','oin','oout','aap','avg','adono','atel','q'];
+const IDS=['placa','modelo','cor','hora','oapto','oin','oout','aap','avg','adono','atel','aen','aet','aln','alt','acn','act','q'];
 const start=d=>{if(d?.cur)cur=d.cur;aptos();const ea=A.find(a=>a.ap===d?.was);if(ea)edit(ea);fill(get());if(d?.G){G=d.G;guests();IDS.forEach(i=>$(i).value=d.v[i]||'');$('nocar').checked=d.nc;$('car').hidden=d.nc}route()};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({cur,was,G:G.map(g=>({...g,d:''})),nc:$('nocar').checked,v:Object.fromEntries(IDS.map(i=>[i,$(i).value]))}));
