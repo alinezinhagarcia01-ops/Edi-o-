@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Ficha de hóspedes Zion</title>
+<meta name="claude:search" content="Protótipo de ficha de hóspedes online do condomínio Zion Residence. O proprietário gera o link da estadia, o hóspede preenche pessoas, documentos e carro, e o zelador vê chegadas, saídas e vagas. Cada apartamento é cadastrado com suas vagas. Fundo branco com azul-mar e amarelo-areia. Também: check-in de condomínio, controle de portaria.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2026);--ink:light-dark(#13262b,#e9f1f1);--soft:light-dark(#53686d,#a3b8bc);--line:light-dark(#cbd6d7,#34505a);--sea:light-dark(#0e5a6b,#0a4452);--link:light-dark(#0e5a6b,#8fd0dd);--sand:#f0c35a;--field:light-dark(#fff,#122c34);--bad:light-dark(#b3261e,#ffaea5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.2;font-weight:700}
+h3{font-size:17px}
+.soft{color:var(--soft)}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-weight:500}
+button.go{background:var(--sand);border-color:var(--sand);color:#13262b;font-weight:700}
+button.txt{border:0;padding:8px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+label{display:block;font-weight:500}
+label small{font-size:14px;font-weight:400;color:var(--soft)}
+input:not([type=checkbox]),select{display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#0e5a6b}
+.tick{display:flex;gap:12px;font-weight:400;padding:8px 0;cursor:pointer}
+input[aria-invalid=true]{border:2px solid var(--bad)}
+.err{color:var(--bad);font-weight:500}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px);border-bottom:1px solid var(--line)}
+header b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+nav a{color:var(--soft);text-decoration:none;padding:10px 0;border-bottom:3px solid transparent;font-weight:500}
+nav a[aria-current]{color:var(--ink);border-color:var(--sand)}
+/* hóspede */
+#hospede{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.stay{background:var(--sea);color:#fff;position:relative}
+.stay>div{position:sticky;top:0;min-height:min(100vh,820px);display:flex;flex-direction:column}
+.stay .in{padding:clamp(28px,5vw,64px) max(4vw,16px) 24px}
+.stay p{margin-top:14px;max-width:36ch}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:26px 0 0}
+dt{opacity:.8}dd{margin:0;font-weight:700}
+.stay svg{display:block;width:100%;height:auto;margin-top:auto}
+form{padding:clamp(28px,5vw,64px) max(4vw,16px);max-width:760px;display:grid;gap:44px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+legend{padding:0;margin-bottom:14px;font-size:23px;font-weight:700}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px}
+.guest{display:grid;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.guest header{padding:0;border:0}
+.rules{padding-left:20px;display:grid;gap:6px;margin:8px 0 18px}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:500}
+.done{padding:clamp(28px,5vw,64px) max(4vw,16px);max-width:680px;display:grid;gap:18px;align-content:start;justify-items:start}
+pre{margin:0;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:16px;border:1px solid var(--line);border-radius:6px}
+/* páginas */
+.page{max-width:1240px;margin:auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 64px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.two form{padding:0;gap:16px;align-content:start}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px 32px;align-items:end;margin-bottom:32px}
+.desk{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px}
+.group{margin-bottom:36px}
+.group h2{margin-bottom:10px}
+.f{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:16px 0;border-top:1px solid var(--line)}
+.f>strong{font-size:26px;line-height:1.1;font-weight:800}
+.f details{grid-column:2/-1}
+.f li{overflow-wrap:anywhere}
+.plate{font-weight:700;white-space:nowrap}
+.wait{color:var(--bad);font-weight:500}
+.spot{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.spot b{font-size:20px}
+footer{padding:16px max(4vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:860px){#hospede,.two,.desk,.top{grid-template-columns:minmax(0,1fr)}.stay>div{position:static;min-height:0}.stay svg{margin-top:-20px}}
+@media(max-width:480px){.f{grid-template-columns:60px minmax(0,1fr)}.f>button{grid-column:2;justify-self:start}}
+</style></head><body>
+<header><b>Zion Residence</b><nav id="nav"><a href="#hospede">Hóspede</a><a href="#proprietario">Proprietário</a><a href="#zelador">Zelador</a><a href="#apartamentos">Apartamentos</a></nav></header>
+
+<main id="hospede">
+ <div class="stay"><div><div class="in"><h1>Sua estadia no Zion</h1><p>Preencha antes de viajar. A portaria já vai saber quem chega e qual carro entra na garagem.</p><dl id="stay"></dl></div>
+ <svg viewBox="0 0 500 250" aria-hidden="true"><circle cx="365" cy="92" r="46" fill="#f0c35a"/><path d="M0 130C60 70 105 62 160 108C200 60 262 48 318 112C370 84 430 92 500 142V250H0Z" fill="#2c7f8c"/><path d="M0 164C70 118 130 134 190 158C260 128 350 138 500 172V250H0Z" fill="#17697a"/><path d="M0 176H500V250H0Z" fill="#8cc9cf"/><path d="M0 206C80 194 140 216 230 206S400 196 500 210V250H0Z" fill="#c9e6e4"/><path d="M0 226C110 212 190 236 300 224S440 220 500 228V250H0Z" fill="#f3e3bb"/></svg></div></div>
+ <form id="ff" novalidate>
+  <fieldset><legend>Quem vai se hospedar</legend><p class="soft">Até 8 pessoas, contando as crianças. A primeira é a responsável pela locação.</p><div id="guests" style="display:grid;gap:20px"></div><div><button type="button" id="add">Adicionar pessoa</button> <span id="count" class="soft" role="status"></span></div></fieldset>
+  <fieldset><legend>Carro</legend><label class="tick"><input type="checkbox" id="nocar">Vamos sem carro</label><div class="row" id="car"><label>Placa<input id="placa" maxlength="8" autocapitalize="characters" autocomplete="off"></label><label>Modelo<input id="modelo"></label><label>Cor<input id="cor"></label></div></fieldset>
+  <fieldset><legend>Chegada</legend><label style="max-width:240px">Horário previsto<input type="time" id="hora"></label><p id="late" class="soft">Prefira chegar até as 22h. Depois disso vale o horário de silêncio.</p></fieldset>
+  <fieldset><legend>Regulamento</legend>
+   <ul class="rules" style="margin:0"><li>Silêncio das 22h às 8h.</li><li>Use somente a vaga do seu apartamento.</li><li>Piscina só para as pessoas desta ficha. Passe pela ducha antes e não use óleos nem bronzeadores.</li><li>Não circule molhado ou com areia por escadas, elevadores e corredores.</li><li>A porta de vidro da entrada fica trancada das 17h às 8h.</li></ul>
+   <details><summary>Ler as outras regras</summary><ul class="rules"><li>Não lance objetos ou líquidos na via pública, áreas de circulação, garagens, pátio e estacionamento.</li><li>Não são permitidos jogos, principalmente com bola, nem bicicletas, velocípedes e similares nas áreas comuns.</li><li>Não use rádio, som, televisão ou instrumentos de modo a incomodar os condôminos.</li><li>Não pendure tapetes, toalhas, roupas, colchões ou outros objetos nas janelas e parapeitos.</li><li>Embale o lixo em sacos plásticos e coloque nas lixeiras adequadas.</li><li>O proprietário do apartamento responde pelas infrações cometidas pelos hóspedes.</li></ul></details>
+   <label class="tick"><input type="checkbox" id="ok1"><span>Li o regulamento e vou segui-lo com todos os hóspedes.</span></label>
+   <label class="tick"><input type="checkbox" id="ok2"><span>Autorizo o condomínio a usar estes dados só para controlar o acesso durante a estadia. Eles são apagados 30 dias após a saída.</span></label></fieldset>
+  <div><p id="err" class="err" role="alert"></p><button class="go" style="margin-top:10px">Enviar para a portaria</button></div>
+ </form>
+ <div class="done" id="done" hidden><h2 tabindex="-1" id="doneh">Ficha enviada. Boa viagem!</h2><p>O zelador já vê esta ficha no painel. Se quiser, copie o resumo para mandar por WhatsApp.</p><pre id="sum"></pre><div><button class="go" id="copysum">Copiar resumo</button> <button id="edit">Corrigir a ficha</button></div></div>
+</main>
+
+<main id="proprietario" class="page" hidden><h1 style="margin-bottom:32px">Hóspedes do seu apartamento</h1><div class="two">
+ <form id="of" novalidate><h2>Nova estadia</h2><label>Apartamento<select id="oapto"></select></label><p id="oinfo" class="soft"></p><div class="row"><label>Entrada<input type="date" id="oin"></label><label>Saída<input type="date" id="oout"></label></div><p id="oerr" class="err" role="alert"></p><div><button class="go">Criar ficha</button></div></form>
+ <section><h2 style="margin-bottom:12px">Fichas criadas</h2><div id="olist"></div></section></div></main>
+
+<main id="zelador" class="page" hidden><div class="top"><div><h1 id="day"></h1><p id="tot" class="soft" style="margin-top:8px"></p></div><label>Buscar<input type="search" id="q" placeholder="Placa, nome, apartamento ou vaga"></label></div>
+ <div class="desk"><div id="lists"></div><section><h2 style="margin-bottom:10px">Garagem agora</h2><div id="garage"></div></section></div></main>
+
+<main id="apartamentos" class="page" hidden><h1 style="margin-bottom:32px">Apartamentos e vagas</h1><div class="two">
+ <form id="af" novalidate><h2 id="ah">Cadastrar apartamento</h2><div class="row"><label>Apartamento<input id="aap" autocomplete="off"></label><label>Vaga <small>(se tiver mais de uma, separe por vírgula)</small><input id="avg" autocomplete="off"></label></div><div class="row"><label>Proprietário<input id="adono" autocomplete="off"></label><label>Telefone<input id="atel" type="tel" autocomplete="off"></label></div><p id="aerr" class="err" role="alert"></p><div><button class="go">Salvar apartamento</button> <button type="button" id="acancel" hidden>Cancelar</button></div></form>
+ <section><h2 style="margin-bottom:12px">Cadastrados</h2><div id="alist"></div></section></div></main>
+
+<footer>Protótipo com dados fictícios. O que você digitar fica só neste navegador. <button class="txt" id="reset" style="min-height:0;padding:0">Voltar aos exemplos</button></footer>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const br=s=>s.split('-').reverse().slice(0,2).join('/');
+const P=(n,d,t='')=>({n,d,t});
+const seed=()=>[
+{id:'a',ap:'304',vg:'12',i:iso(0),o:iso(4),dono:'Helena Prado',dt:'(12) 5555-0104',st:'espera',g:[]},
+{id:'b',ap:'201',vg:'5',i:iso(0),o:iso(3),dono:'Marcos Teles',dt:'(12) 5555-0121',st:'pronta',h:'16:30',g:[P('Renata Siqueira','RG 00.000.001-0','(11) 5555-0140'),P('Caio Siqueira','RG 00.000.002-0','(11) 5555-0141'),P('Lia Siqueira','RG 00.000.003-0')],c:{p:'ABC1D23',m:'Honda HR-V',c:'Prata'}},
+{id:'c',ap:'102',vg:'2',i:iso(-3),o:iso(0),dono:'Sônia Brandt',dt:'(12) 5555-0133',st:'dentro',h:'14:00',g:[P('Otávio Lemos','RG 00.000.004-0','(19) 5555-0150'),P('Bruna Lemos','RG 00.000.005-0','(19) 5555-0151')],c:{p:'XYZ4E56',m:'Fiat Pulse',c:'Vermelho'}},
+{id:'d',ap:'403',vg:'16',i:iso(-1),o:iso(5),dono:'Helena Prado',dt:'(12) 5555-0104',st:'dentro',h:'19:00',g:[P('Joana Freire','RG 00.000.006-0','(31) 5555-0160'),P('Davi Freire','RG 00.000.007-0'),P('Nina Freire','RG 00.000.008-0'),P('Paulo Rocha','RG 00.000.009-0','(31) 5555-0161')],c:{p:'QRS7F89',m:'Jeep Renegade',c:'Branco'}},
+{id:'e',ap:'205',vg:'9',i:iso(2),o:iso(6),dono:'Marcos Teles',dt:'(12) 5555-0121',st:'pronta',h:'11:00',g:[P('Tomás Vidal','RG 00.000.010-0','(21) 5555-0170'),P('Clara Vidal','RG 00.000.011-0','(21) 5555-0171')],c:null}];
+const seedA=()=>[['102','2','Sônia Brandt','(12) 5555-0133'],['201','5','Marcos Teles','(12) 5555-0121'],['205','9','Marcos Teles','(12) 5555-0121'],['304','12','Helena Prado','(12) 5555-0104'],['403','16','Helena Prado','(12) 5555-0104']].map(([ap,vg,dono,dt])=>({ap,vg,dono,dt}));
+let A,was='',F,cur='a',G=[P('','')];
+const KEY='zion-fichas-1';
+try{F=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!Array.isArray(F))F=seed();
+try{A=JSON.parse(localStorage.getItem(KEY+'-aptos'))}catch{}
+if(!Array.isArray(A))A=seedA();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(F));localStorage.setItem(KEY+'-aptos',JSON.stringify(A))}catch{}};
+const get=()=>F.find(f=>f.id===cur)||F[0];
+const people=n=>n+(n===1?' pessoa':' pessoas');
+
+function guests(){
+ $('guests').innerHTML=G.map((g,i)=>`<div class="guest"><header><h3>${i?'Pessoa '+(i+1):'Responsável pela locação'}</h3>${i?`<button type="button" class="txt" data-rm="${i}">Remover</button>`:''}</header>
+ <label>Nome completo<input id="g${i}n" data-g="${i}" data-k="n" value="${E(g.n)}" autocomplete="off"></label><div class="row"><label>${i?'RG ou outro documento':'CPF ou passaporte'}<input id="g${i}d" data-g="${i}" data-k="d" value="${E(g.d)}" autocomplete="off"></label><label>Telefone ${i?'<small>(opcional)</small>':''}<input id="g${i}t" data-g="${i}" data-k="t" type="tel" value="${E(g.t)}" autocomplete="off"></label></div></div>`).join('');
+ $('add').hidden=G.length>=8;$('count').textContent=G.length>=8?'Limite de 8 pessoas atingido.':'';
+}
+function openGuest(){
+ const f=get();
+ $('stay').innerHTML=[['Apartamento',f.ap],['Vaga',f.vg],['Entrada',br(f.i)],['Saída',br(f.o)],['Proprietário',f.dono]].map(r=>`<dt>${r[0]}</dt><dd>${E(r[1])}</dd>`).join('');
+ const sent=f.st!=='espera';$('ff').hidden=sent;$('done').hidden=!sent;if(sent)$('sum').textContent=text(f);
+}
+function fill(f){
+ G=f.g.length?f.g.map(g=>({...g})):[P('','')];guests();
+ $('nocar').checked=f.g.length>0&&!f.c;$('car').hidden=$('nocar').checked;
+ $('placa').value=f.c?.p||'';$('modelo').value=f.c?.m||'';$('cor').value=f.c?.c||'';$('hora').value=f.h||'';
+ $('ok1').checked=$('ok2').checked=false;$('err').textContent='';
+}
+const text=f=>`Zion Residence, apartamento ${f.ap}\nEntrada ${br(f.i)}${f.h?' às '+f.h:''}, saída ${br(f.o)}\nVaga ${f.vg}: ${f.c?`${f.c.m} ${f.c.c}, placa ${f.c.p}`:'sem carro'}\n${people(f.g.length)}: ${f.g.map(g=>g.n).join(', ')}\nResponsável: ${f.g[0]?.n||''} ${f.g[0]?.t||''}`;
+
+function card(f,act){
+ const w=f.st==='espera',n=f.g[0]?.n;
+ return `<div class="f"><strong>${E(f.ap)}</strong><div>${w?`<span class="wait">Ficha ainda não preenchida</span><br>Proprietário: ${E(f.dono)}, ${E(f.dt)}`:`<b>${E(n)}</b>, ${people(f.g.length)}<br>${f.c?`<span class="plate">${E(f.c.p)}</span> ${E(f.c.m)} ${E(f.c.c)}, vaga ${E(f.vg)}`:'Sem carro'}`}<br><span class="soft">${br(f.i)} a ${br(f.o)}${f.h&&f.st==='pronta'?', chega às '+E(f.h):''}</span></div>${act&&!w?`<button data-act="${E(f.id)}">${act}</button>`:'<span></span>'}
+ ${w?'':`<details><summary>Ver hóspedes e documentos</summary><ul class="rules">${f.g.map(g=>`<li>${E(g.n)}, ${E(g.d)}${g.t?', '+E(g.t):''}</li>`).join('')}</ul><p>Proprietário: ${E(f.dono)}, ${E(f.dt)}</p></details>`}</div>`;
+}
+function desk(){
+ const t=iso(0),nq=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nq($('q').value.trim());
+ const hit=f=>!q||nq([f.ap,'vaga '+f.vg,f.dono,f.c?.p,f.c?.m,...f.g.map(g=>g.n)].join(' ')).includes(q);
+ const by=(a,b)=>(a.i+(a.h||'')).localeCompare(b.i+(b.h||''));
+ const inn=F.filter(f=>f.st==='dentro'),due=F.filter(f=>f.st==='espera'||f.st==='pronta').sort(by);
+ const S=[['Chegam hoje',due.filter(f=>f.i<=t),'Marcar chegada'],['Saem hoje',inn.filter(f=>f.o<=t),'Marcar saída'],['Hospedados',inn.filter(f=>f.o>t),'Marcar saída'],['Próximas chegadas',due.filter(f=>f.i>t),''],['Já saíram',F.filter(f=>f.st==='saiu'),'Desfazer saída']];
+ $('day').textContent='Portaria, '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ $('tot').textContent=`${people(inn.reduce((s,f)=>s+f.g.length,0))} no prédio em ${inn.length} ${inn.length===1?'apartamento':'apartamentos'}`;
+ const h=S.map(([n,l,a])=>{const m=l.filter(hit);return m.length?`<section class="group"><h2>${n}</h2>${m.map(f=>card(f,a)).join('')}</section>`:''}).join('');
+ $('lists').innerHTML=h||`<p>${q?'Nenhuma ficha encontrada para essa busca.':'Nenhuma ficha por enquanto.'}</p>`;
+ const cars=inn.filter(f=>f.c).sort((a,b)=>a.vg.localeCompare(b.vg,'pt',{numeric:true}));
+ $('garage').innerHTML=cars.map(f=>`<div class="spot"><b>${E(f.vg)}</b><div><span class="plate">${E(f.c.p)}</span><br>${E(f.c.m)} ${E(f.c.c)}<br><span class="soft">Apartamento ${E(f.ap)}</span></div></div>`).join('')||'<p>Nenhum carro de hóspede.</p>';
+}
+function owner(){
+ const s={espera:'Aguardando o hóspede',pronta:'Preenchida',dentro:'Hospedados',saiu:'Encerrada'};
+ $('olist').innerHTML=F.slice().sort((a,b)=>b.i.localeCompare(a.i)).map(f=>`<div class="item"><b>Apartamento ${E(f.ap)}</b>, ${br(f.i)} a ${br(f.o)}<br><span class="${f.st==='espera'?'wait':'soft'}">${s[f.st]}</span>${f.st==='espera'?`<br><button class="txt" data-open="${E(f.id)}">Abrir como hóspede</button>`:''}</div>`).join('');
+}
+const vagas=s=>s.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);
+function info(){const a=A.find(x=>x.ap===$('oapto').value);$('oinfo').textContent=a?`Vaga ${a.vg}, proprietário ${a.dono}`:A.length?'':'Cadastre um apartamento primeiro.'}
+function aptos(){
+ A.sort((a,b)=>a.ap.localeCompare(b.ap,'pt',{numeric:true}));
+ const v=$('oapto').value;$('oapto').innerHTML='<option value="">Escolha</option>'+A.map(a=>`<option value="${E(a.ap)}">${E(a.ap)}</option>`).join('');$('oapto').value=A.some(a=>a.ap===v)?v:'';info();
+ $('alist').innerHTML=A.map(a=>`<div class="f"><strong>${E(a.ap)}</strong><div><b>Vaga ${E(a.vg)}</b><br>${E(a.dono)}<br><span class="soft">${E(a.dt)}</span></div><button data-ed="${E(a.ap)}">Editar</button></div>`).join('')||'<p>Nenhum apartamento cadastrado.</p>';
+}
+const edit=a=>{was=a?a.ap:'';$('ah').textContent=a?'Editar apartamento '+a.ap:'Cadastrar apartamento';$('acancel').hidden=!a;$('aap').value=a?.ap||'';$('avg').value=a?.vg||'';$('adono').value=a?.dono||'';$('atel').value=a?.dt||'';$('aerr').textContent=''};
+const V=['hospede','proprietario','zelador','apartamentos'];
+function route(){
+ const v=V.includes(location.hash.slice(1))?location.hash.slice(1):V[0];
+ V.forEach(x=>$(x).hidden=x!==v);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ openGuest();owner();desk();aptos();
+}
+const bad=(ids,msg,out)=>{ids.forEach(i=>$(i).setAttribute('aria-invalid','true'));$(out).textContent=msg;$(ids[0]).focus()};
+const clear=r=>r.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+
+$('guests').addEventListener('input',e=>{const d=e.target.dataset;if(d.g)G[d.g][d.k]=e.target.value});
+$('guests').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i){G.splice(i,1);guests();$('add').focus()}});
+$('add').onclick=()=>{G.push(P('',''));guests();$('g'+(G.length-1)+'n').focus()};
+$('nocar').onchange=e=>$('car').hidden=e.target.checked;
+$('placa').oninput=e=>e.target.value=e.target.value.toUpperCase();
+$('ff').onsubmit=e=>{e.preventDefault();clear($('ff'));$('err').textContent='';
+ const m=[];G.forEach((g,i)=>{if(!g.n.trim())m.push(`g${i}n`);if(!g.d.trim())m.push(`g${i}d`)});if(!G[0].t.trim())m.push('g0t');
+ if(m.length)return bad(m,'Faltam dados dos hóspedes. Os campos estão marcados em vermelho.','err');
+ const pl=$('placa').value.replace(/[^A-Z0-9]/g,'');
+ if(!$('nocar').checked){if(!/^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(pl))return bad(['placa'],'Confira a placa: são 3 letras e 4 caracteres, como ABC1D23 ou ABC1234.','err');
+  const c=['modelo','cor'].filter(i=>!$(i).value.trim());if(c.length)return bad(c,'Informe o modelo e a cor do carro.','err')}
+ if(!$('hora').value)return bad(['hora'],'Informe o horário previsto de chegada.','err');
+ const k=['ok1','ok2'].filter(i=>!$(i).checked);if(k.length)return bad(k,'Marque os dois aceites para enviar.','err');
+ const f=get();f.g=G.map(g=>P(g.n.trim(),g.d.trim(),g.t.trim()));f.c=$('nocar').checked?null:{p:pl,m:$('modelo').value.trim(),c:$('cor').value.trim()};f.h=$('hora').value;f.st='pronta';
+ save();route();scrollTo(0,0);$('doneh').focus()};
+$('edit').onclick=()=>{const f=get();fill(f);$('ff').hidden=false;$('done').hidden=true};
+$('copysum').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('sum').textContent);b.textContent='Resumo copiado'}catch{b.textContent='Selecione o texto e copie'}setTimeout(()=>b.textContent='Copiar resumo',2500)};
+$('of').onsubmit=e=>{e.preventDefault();clear($('of'));$('oerr').textContent='';
+ const m=['oapto','oin','oout'].filter(i=>!$(i).value.trim());if(m.length)return bad(m,'Preencha todos os campos.','oerr');
+ if($('oout').value<=$('oin').value)return bad(['oout'],'A saída precisa ser depois da entrada.','oerr');
+ F.push({id:'n'+Date.now(),...A.find(a=>a.ap===$('oapto').value),i:$('oin').value,o:$('oout').value,st:'espera',g:[]});
+ save();$('of').reset();info();owner();desk()};
+$('olist').onclick=e=>{const i=e.target.dataset.open;if(i){cur=i;fill(get());location.hash='hospede';route();scrollTo(0,0)}};
+$('lists').onclick=e=>{const f=F.find(x=>x.id===e.target.dataset.act);if(!f)return;f.st={pronta:'dentro',dentro:'saiu',saiu:'dentro'}[f.st];save();desk();owner()};
+$('q').oninput=desk;
+$('oapto').onchange=info;
+$('acancel').onclick=()=>edit();
+$('alist').onclick=e=>{const a=A.find(x=>x.ap===e.target.dataset.ed);if(a){clear($('af'));edit(a);$('aap').focus()}};
+$('af').onsubmit=e=>{e.preventDefault();clear($('af'));$('aerr').textContent='';
+ const m=['aap','avg','adono','atel'].filter(i=>!$(i).value.trim());if(m.length)return bad(m,'Preencha todos os campos.','aerr');
+ const ap=$('aap').value.trim(),vs=vagas($('avg').value),rest=A.filter(a=>a.ap!==was);
+ if(!vs.length)return bad(['avg'],'Informe a vaga.','aerr');
+ if(rest.some(a=>a.ap===ap))return bad(['aap'],`O apartamento ${ap} já está cadastrado.`,'aerr');
+ const o=rest.find(a=>vagas(a.vg).some(v=>vs.includes(v)));if(o)return bad(['avg'],`Essa vaga já é do apartamento ${o.ap}.`,'aerr');
+ const n={ap,vg:[...new Set(vs)].join(', '),dono:$('adono').value.trim(),dt:$('atel').value.trim()};
+ F.forEach(f=>{if(was&&f.ap===was&&f.st!=='saiu')Object.assign(f,n)});A=[...rest,n];edit();save();route()};
+$('reset').onclick=()=>{F=seed();A=seedA();cur='a';edit();save();fill(get());route()};
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+const IDS=['placa','modelo','cor','hora','oapto','oin','oout','aap','avg','adono','atel','q'];
+const start=d=>{if(d?.cur)cur=d.cur;aptos();const ea=A.find(a=>a.ap===d?.was);if(ea)edit(ea);fill(get());if(d?.G){G=d.G;guests();IDS.forEach(i=>$(i).value=d.v[i]||'');$('nocar').checked=d.nc;$('car').hidden=d.nc}route()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cur,was,G:G.map(g=>({...g,d:''})),nc:$('nocar').checked,v:Object.fromEntries(IDS.map(i=>[i,$(i).value]))}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
