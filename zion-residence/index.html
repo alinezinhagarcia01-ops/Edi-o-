@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07122a);--ink:light-dark(#00102b,#eaf0fa);--soft:light-dark(#4d5a72,#a7b4cc);--line:light-dark(#c9d1de,#2f4060);--sea:light-dark(#0c2148,#0f2751);--link:light-dark(#1b4a94,#9cc0f5);--sand:#f0c35a;--field:light-dark(#fff,#0d1c3b);--bad:light-dark(#b3261e,#ffaea5)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07122a);--ink:light-dark(#00102b,#eaf0fa);--soft:light-dark(#4d5a72,#a7b4cc);--line:light-dark(#c9d1de,#2f4060);--sea:#0c2148;--link:light-dark(#1b4a94,#9cc0f5);--sand:#f0c35a;--field:light-dark(#fff,#0d1c3b);--bad:light-dark(#b3261e,#ffaea5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -38,7 +38,8 @@ nav a[aria-current]{color:var(--ink);border-color:var(--sand)}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
 .stay{background:var(--sea);color:#fff;position:relative}
 .stay>div{position:sticky;top:0}
-.stay img{display:block;width:100%;height:auto}
+.stay .in{position:relative;z-index:1}
+.pic{--n:12 33 72;aspect-ratio:1024/1166;margin-top:-16%;background:linear-gradient(rgb(var(--n)),rgb(var(--n)/.86) 14%,rgb(var(--n)/.5) 32%,rgb(var(--n)/.14) 56%,rgb(var(--n)/0) 72%,rgb(var(--n)/.25) 88%,rgb(var(--n))),url(predio.jpg) center/cover}
 .stay .in{padding:clamp(28px,5vw,64px) max(4vw,16px) 24px}
 .stay p{margin-top:14px;max-width:36ch}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:26px 0 0}
@@ -79,7 +80,7 @@ footer{padding:16px max(4vw,16px);border-top:1px solid var(--line);font-size:14p
 </style></head><body>
 <header><span class="logo" role="img" aria-label="Zion Residence"></span><nav id="nav"></nav></header>
 
-<main id="entrar" class="split"><div class="stay"><div><div class="in"><h1>Fichas de hóspedes</h1><p>Cada pessoa entra no seu acesso e vê só o que precisa.</p></div><img src="predio.jpg" width="1024" height="926" alt="Fachada do Zion Residence ao entardecer"></div></div>
+<main id="entrar" class="split"><div class="stay"><div><div class="in"><h1>Fichas de hóspedes</h1><p>Cada pessoa entra no seu acesso e vê só o que precisa.</p></div><div class="pic" role="img" aria-label="Fachada do Zion Residence ao entardecer"></div></div></div>
  <div class="done" style="gap:0;justify-items:stretch"><div class="way"><h2>Proprietário</h2><p>Cadastra o apartamento, cria a ficha de cada estadia e acompanha quem vai se hospedar.</p><div class="row"><label>Entrar como<select id="who"></select></label></div><div><button class="go" id="indono">Entrar</button> <button id="novo">Criar meu cadastro</button></div></div>
  <div class="way"><h2>Zelador</h2><p>Vê todas as fichas, as vagas e os contatos de cada apartamento.</p><div><button class="go" id="inzel">Entrar como zelador</button></div></div>
  <div class="way"><h2>Síndico</h2><p>Aprova o cadastro de cada proprietário e mantém os dados dele e do zelador.</p><div><button class="go" id="insin">Entrar como síndico</button></div></div>
@@ -87,7 +88,7 @@ footer{padding:16px max(4vw,16px);border-top:1px solid var(--line);font-size:14p
  <p class="soft" style="padding-top:20px">Nesta demonstração ninguém digita senha. No site real, proprietário, zelador e síndico entram com e-mail e senha.</p></div></main>
 
 <main id="hospede" class="split" hidden>
- <div class="stay"><div><div class="in"><h1>Sua estadia no Zion</h1><p>Preencha antes de viajar. A portaria já vai saber quem chega e qual carro entra na garagem.</p><dl id="stay"></dl></div><img src="predio.jpg" width="1024" height="926" alt="Fachada do Zion Residence ao entardecer"></div></div>
+ <div class="stay"><div><div class="in"><h1>Sua estadia no Zion</h1><p>Preencha antes de viajar. A portaria já vai saber quem chega e qual carro entra na garagem.</p><dl id="stay"></dl></div><div class="pic" role="img" aria-label="Fachada do Zion Residence ao entardecer"></div></div></div>
  <form id="ff" novalidate>
   <fieldset><legend>Quem vai se hospedar</legend><p class="soft">Até 8 pessoas, contando as crianças. A primeira é a responsável pela locação.</p><div id="guests" style="display:grid;gap:20px"></div><div><button type="button" id="add">Adicionar pessoa</button> <span id="count" class="soft" role="status"></span></div></fieldset>
   <fieldset><legend>Carro</legend><label class="tick"><input type="checkbox" id="nocar">Vamos sem carro</label><div class="row" id="car"><label>Placa<input id="placa" maxlength="8" autocapitalize="characters" autocomplete="off"></label><label>Modelo<input id="modelo"></label><label>Cor<input id="cor"></label></div></fieldset>
