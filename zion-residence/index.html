@@ -95,7 +95,7 @@ footer{padding:16px max(4vw,16px);border-top:1px solid var(--line);font-size:14p
    <ul class="rules" style="margin:0"><li>Silêncio das 22h às 8h.</li><li>Use somente a vaga do seu apartamento.</li><li>Piscina só para as pessoas desta ficha. Passe pela ducha antes e não use óleos nem bronzeadores.</li><li>Não circule molhado ou com areia por escadas, elevadores e corredores.</li><li>A porta de vidro da entrada fica trancada das 17h às 8h.</li></ul>
    <details><summary>Ler as outras regras</summary><ul class="rules"><li>Não lance objetos ou líquidos na via pública, áreas de circulação, garagens, pátio e estacionamento.</li><li>Não são permitidos jogos, principalmente com bola, nem bicicletas, velocípedes e similares nas áreas comuns.</li><li>Não use rádio, som, televisão ou instrumentos de modo a incomodar os condôminos.</li><li>Não pendure tapetes, toalhas, roupas, colchões ou outros objetos nas janelas e parapeitos.</li><li>Embale o lixo em sacos plásticos e coloque nas lixeiras adequadas.</li><li>O proprietário do apartamento responde pelas infrações cometidas pelos hóspedes.</li></ul></details>
    <label class="tick"><input type="checkbox" id="ok1"><span>Li o regulamento e vou segui-lo com todos os hóspedes.</span></label>
-   <label class="tick"><input type="checkbox" id="ok2"><span>Autorizo o condomínio a usar estes dados só para controlar o acesso durante a estadia. Eles são apagados 30 dias após a saída.</span></label></fieldset>
+   <label class="tick"><input type="checkbox" id="ok2"><span>Autorizo o condomínio a usar estes dados só para controlar o acesso durante a estadia. Só o zelador e o proprietário do apartamento podem vê-los, e eles são apagados 30 dias após a saída.</span></label></fieldset>
   <div><p id="err" class="err" role="alert"></p><button class="go" style="margin-top:10px">Enviar ficha</button></div>
  </form>
  <div class="done" id="done" hidden><h2 tabindex="-1" id="doneh">Ficha enviada. Boa viagem!</h2><p>O zelador e o proprietário já recebem esta ficha. Se quiser, copie o resumo para mandar por WhatsApp.</p><pre id="sum"></pre><div><button class="go" id="copysum">Copiar resumo</button> <button id="edit">Corrigir a ficha</button></div></div>
@@ -120,10 +120,10 @@ footer{padding:16px max(4vw,16px);border-top:1px solid var(--line);font-size:14p
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const br=s=>s.split('-').reverse().slice(0,2).join('/');
-const P=(n,d,t='')=>({n,d,t});
+const P=(n,d,t='',k=false)=>({n,d,t,k});
 const seed=()=>[
 {id:'a',ap:'304',vg:'12',i:iso(0),o:iso(4),dono:'Helena Prado',dt:'(12) 5555-0104',st:'espera',g:[]},
-{id:'b',ap:'201',vg:'5',i:iso(0),o:iso(3),dono:'Marcos Teles',dt:'(12) 5555-0121',st:'pronta',h:'16:30',g:[P('Renata Siqueira','RG 00.000.001-0','(11) 5555-0140'),P('Caio Siqueira','RG 00.000.002-0','(11) 5555-0141'),P('Lia Siqueira','RG 00.000.003-0')],c:{p:'ABC1D23',m:'Honda HR-V',c:'Prata'}},
+{id:'b',ap:'201',vg:'5',i:iso(0),o:iso(3),dono:'Marcos Teles',dt:'(12) 5555-0121',st:'pronta',h:'16:30',g:[P('Renata Siqueira','RG 00.000.001-0','(11) 5555-0140'),P('Caio Siqueira','RG 00.000.002-0','(11) 5555-0141'),P('Lia Siqueira','','',true)],c:{p:'ABC1D23',m:'Honda HR-V',c:'Prata'}},
 {id:'c',ap:'102',vg:'2',i:iso(-3),o:iso(0),dono:'Sônia Brandt',dt:'(12) 5555-0133',st:'dentro',h:'14:00',g:[P('Otávio Lemos','RG 00.000.004-0','(19) 5555-0150'),P('Bruna Lemos','RG 00.000.005-0','(19) 5555-0151')],c:{p:'XYZ4E56',m:'Fiat Pulse',c:'Vermelho'}},
 {id:'d',ap:'403',vg:'16',i:iso(-1),o:iso(5),dono:'Helena Prado',dt:'(12) 5555-0104',st:'dentro',h:'19:00',g:[P('Joana Freire','RG 00.000.006-0','(31) 5555-0160'),P('Davi Freire','RG 00.000.007-0'),P('Nina Freire','RG 00.000.008-0'),P('Paulo Rocha','RG 00.000.009-0','(31) 5555-0161')],c:{p:'QRS7F89',m:'Jeep Renegade',c:'Branco'}},
 {id:'e',ap:'205',vg:'9',i:iso(2),o:iso(6),dono:'Marcos Teles',dt:'(12) 5555-0121',st:'pronta',h:'11:00',g:[P('Tomás Vidal','RG 00.000.010-0','(21) 5555-0170'),P('Clara Vidal','RG 00.000.011-0','(21) 5555-0171')],c:null}];
@@ -134,6 +134,7 @@ let A,was='',F,cur='a',G=[P('','')];
 const KEY='zion-fichas-1';
 try{F=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!Array.isArray(F))F=seed();
+const old=F.length;F=F.filter(f=>f.o>=iso(-30));if(!F.length)F=seed();
 try{A=JSON.parse(localStorage.getItem(KEY+'-aptos'))}catch{}
 if(!Array.isArray(A))A=seedA().map(a=>({...a,...Object.fromEntries(XK.map((k,i)=>[k,EX[a.ap][i]||'']))}));
 A.forEach(a=>{a.u??=a.dono;a.ok??=true});
@@ -149,7 +150,7 @@ const people=n=>n+(n===1?' pessoa':' pessoas');
 
 function guests(){
  $('guests').innerHTML=G.map((g,i)=>`<div class="guest"><header><h3>${i?'Pessoa '+(i+1):'Responsável pela locação'}</h3>${i?`<button type="button" class="txt" data-rm="${i}">Remover</button>`:''}</header>
- <label>Nome completo<input id="g${i}n" data-g="${i}" data-k="n" value="${E(g.n)}" autocomplete="off"></label><div class="row"><label>${i?'RG ou outro documento':'CPF ou passaporte'}<input id="g${i}d" data-g="${i}" data-k="d" value="${E(g.d)}" autocomplete="off"></label><label>Telefone ${i?'<small>(opcional)</small>':''}<input id="g${i}t" data-g="${i}" data-k="t" type="tel" value="${E(g.t)}" autocomplete="off"></label></div></div>`).join('');
+ <label>Nome completo<input id="g${i}n" data-g="${i}" data-k="n" value="${E(g.n)}" autocomplete="off"></label><div class="row"><label>RG <small>${g.k?'(opcional para criança)':'(estrangeiro: passaporte)'}</small><input id="g${i}d" data-g="${i}" data-k="d" value="${E(g.d)}" autocomplete="off"></label><label>WhatsApp <small>(opcional)</small><input id="g${i}t" data-g="${i}" data-k="t" type="tel" value="${E(g.t)}" autocomplete="off"></label></div>${i?`<label class="tick"><input type="checkbox" id="g${i}k" data-kid="${i}"${g.k?' checked':''}>É criança</label>`:''}</div>`).join('');
  $('add').hidden=G.length>=8;$('count').textContent=G.length>=8?'Limite de 8 pessoas atingido.':'';
 }
 function openGuest(){
@@ -163,14 +164,14 @@ function fill(f){
  $('placa').value=f.c?.p||'';$('modelo').value=f.c?.m||'';$('cor').value=f.c?.c||'';$('hora').value=f.h||'';
  $('ok1').checked=$('ok2').checked=false;$('err').textContent='';
 }
-const text=f=>`Zion Residence, apartamento ${f.ap}\nEntrada ${br(f.i)}${f.h?' às '+f.h:''}, saída ${br(f.o)}\nVaga ${f.vg}: ${f.c?`${f.c.m} ${f.c.c}, placa ${f.c.p}`:'sem carro'}\n${people(f.g.length)}: ${f.g.map(g=>g.n).join(', ')}\nResponsável: ${f.g[0]?.n||''} ${f.g[0]?.t||''}`;
+const text=f=>`Zion Residence, apartamento ${f.ap}\nEntrada ${br(f.i)}${f.h?' às '+f.h:''}, saída ${br(f.o)}\nVaga ${f.vg}: ${f.c?`${f.c.m} ${f.c.c}, placa ${f.c.p}`:'sem carro'}\n${people(f.g.length)}: ${f.g.map(g=>g.n).join(', ')}\nResponsável: ${[f.g[0]?.n,f.g[0]?.t].filter(Boolean).join(' ')}`;
 
 const care=a=>[['Check-in e check-out',a?.cn,a?.ct],['Limpeza',a?.ln,a?.lt],['Emergência',a?.en,a?.et]].filter(x=>x[1]).map(x=>`${x[0]}: ${E(x[1])}, ${E(x[2])}`).join('<br>');
 function card(f,act){
  const own=care(A.find(a=>a.ap===f.ap));
  const w=f.st==='espera',n=f.g[0]?.n;
  return `<div class="f"><strong>${E(f.ap)}</strong><div>${w?`<span class="wait">Ficha ainda não preenchida</span><br>Proprietário: ${E(f.dono)}, ${E(f.dt)}`:`<b>${E(n)}</b>, ${people(f.g.length)}<br>${f.c?`<span class="plate">${E(f.c.p)}</span> ${E(f.c.m)} ${E(f.c.c)}, vaga ${E(f.vg)}`:'Sem carro'}`}<br><span class="soft">${br(f.i)} a ${br(f.o)}${f.h&&f.st==='pronta'?', chega às '+E(f.h):''}</span></div>${act&&!w?`<button data-act="${E(f.id)}">${act}</button>`:'<span></span>'}
- <details><summary>${w?'Ver contatos':'Ver hóspedes e contatos'}</summary>${w?'':`<ul class="rules">${f.g.map(g=>`<li>${E(g.n)}, ${E(g.d)}${g.t?', '+E(g.t):''}</li>`).join('')}</ul><p>Proprietário: ${E(f.dono)}, ${E(f.dt)}</p>`}<p>${own}</p></details></div>`;
+ <details><summary>${w?'Ver contatos':'Ver hóspedes e contatos'}</summary>${w?'':`<ul class="rules">${f.g.map(g=>`<li>${E([g.n,g.k&&'criança',g.d,g.t].filter(Boolean).join(', '))}</li>`).join('')}</ul><p>Proprietário: ${E(f.dono)}, ${E(f.dt)}</p>`}<p>${own}</p></details></div>`;
 }
 function desk(){
  const t=iso(0),nq=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nq($('q').value.trim());
@@ -187,7 +188,7 @@ function desk(){
 }
 function owner(){
  const s={espera:'Aguardando o hóspede',pronta:'Preenchida',dentro:'Hospedados',saiu:'Encerrada'};
- $('olist').innerHTML=F.filter(f=>my(f.ap)).sort((a,b)=>b.i.localeCompare(a.i)).map(f=>`<div class="item"><b>Apartamento ${E(f.ap)}</b>, ${br(f.i)} a ${br(f.o)}<br><span class="${f.st==='espera'?'wait':'soft'}">${s[f.st]}</span>${f.st==='espera'?`<br><button class="txt" data-open="${E(f.id)}">Abrir o link do hóspede</button>`:`<br>${E(f.g[0]?.n)}, ${people(f.g.length)}<br>${f.c?`${E(f.c.p)} ${E(f.c.m)} ${E(f.c.c)}`:'Sem carro'}<details><summary>Ver ficha completa</summary><ul class="rules">${f.g.map(g=>`<li>${E(g.n)}, ${E(g.d)}${g.t?', '+E(g.t):''}</li>`).join('')}</ul>${f.h?`<p>Chegada prevista às ${E(f.h)}</p>`:''}</details>`}</div>`).join('')||'<p>Nenhuma ficha ainda. Crie a primeira estadia.</p>';
+ $('olist').innerHTML=F.filter(f=>my(f.ap)).sort((a,b)=>b.i.localeCompare(a.i)).map(f=>`<div class="item"><b>Apartamento ${E(f.ap)}</b>, ${br(f.i)} a ${br(f.o)}<br><span class="${f.st==='espera'?'wait':'soft'}">${s[f.st]}</span>${f.st==='espera'?`<br><button class="txt" data-open="${E(f.id)}">Abrir o link do hóspede</button>`:`<br>${E(f.g[0]?.n)}, ${people(f.g.length)}<br>${f.c?`${E(f.c.p)} ${E(f.c.m)} ${E(f.c.c)}`:'Sem carro'}<details><summary>Ver ficha completa</summary><ul class="rules">${f.g.map(g=>`<li>${E([g.n,g.k&&'criança',g.d,g.t].filter(Boolean).join(', '))}</li>`).join('')}</ul>${f.h?`<p>Chegada prevista às ${E(f.h)}</p>`:''}</details>`}</div>`).join('')||'<p>Nenhuma ficha ainda. Crie a primeira estadia.</p>';
 }
 const vagas=s=>s.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);
 function info(){const a=A.find(x=>x.ap===$('oapto').value);$('oinfo').textContent=a?`Vaga ${a.vg}, proprietário ${a.dono}`:mine().some(a=>a.ok)?'':mine().length?'Seu cadastro está com o síndico. Depois da aprovação você cria a primeira ficha.':'Cadastre seu apartamento primeiro.'}
@@ -211,20 +212,20 @@ function go(v){if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);rout
 const bad=(ids,msg,out)=>{ids.forEach(i=>$(i).setAttribute('aria-invalid','true'));$(out).textContent=msg;$(ids[0]).focus()};
 const clear=r=>r.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
 
-$('guests').addEventListener('input',e=>{const d=e.target.dataset;if(d.g)G[d.g][d.k]=e.target.value});
+$('guests').addEventListener('input',e=>{const d=e.target.dataset;if(d.kid){G[d.kid].k=e.target.checked;guests();$('g'+d.kid+'k').focus();return}if(d.g)G[d.g][d.k]=e.target.value});
 $('guests').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i){G.splice(i,1);guests();$('add').focus()}});
 $('add').onclick=()=>{G.push(P('',''));guests();$('g'+(G.length-1)+'n').focus()};
 $('nocar').onchange=e=>$('car').hidden=e.target.checked;
 $('placa').oninput=e=>e.target.value=e.target.value.toUpperCase();
 $('ff').onsubmit=e=>{e.preventDefault();clear($('ff'));$('err').textContent='';
- const m=[];G.forEach((g,i)=>{if(!g.n.trim())m.push(`g${i}n`);if(!g.d.trim())m.push(`g${i}d`)});if(!G[0].t.trim())m.push('g0t');
+ const m=[];G.forEach((g,i)=>{if(!g.n.trim())m.push(`g${i}n`);if(!g.d.trim()&&!g.k)m.push(`g${i}d`)});
  if(m.length)return bad(m,'Faltam dados dos hóspedes. Os campos estão marcados em vermelho.','err');
  const pl=$('placa').value.replace(/[^A-Z0-9]/g,'');
  if(!$('nocar').checked){if(!/^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(pl))return bad(['placa'],'Confira a placa: são 3 letras e 4 caracteres, como ABC1D23 ou ABC1234.','err');
   const c=['modelo','cor'].filter(i=>!$(i).value.trim());if(c.length)return bad(c,'Informe o modelo e a cor do carro.','err')}
  if(!$('hora').value)return bad(['hora'],'Informe o horário previsto de chegada.','err');
  const k=['ok1','ok2'].filter(i=>!$(i).checked);if(k.length)return bad(k,'Marque os dois aceites para enviar.','err');
- const f=get();f.g=G.map(g=>P(g.n.trim(),g.d.trim(),g.t.trim()));f.c=$('nocar').checked?null:{p:pl,m:$('modelo').value.trim(),c:$('cor').value.trim()};f.h=$('hora').value;f.st='pronta';
+ const f=get();f.g=G.map(g=>P(g.n.trim(),g.d.trim(),g.t.trim(),!!g.k));f.c=$('nocar').checked?null:{p:pl,m:$('modelo').value.trim(),c:$('cor').value.trim()};f.h=$('hora').value;f.st='pronta';
  save();route();scrollTo(0,0);$('doneh').focus()};
 $('edit').onclick=()=>{const f=get();fill(f);$('ff').hidden=false;$('done').hidden=true};
 $('copysum').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('sum').textContent);b.textContent='Resumo copiado'}catch{b.textContent='Selecione o texto e copie'}setTimeout(()=>b.textContent='Copiar resumo',2500)};
@@ -266,7 +267,7 @@ $('af').onsubmit=e=>{e.preventDefault();clear($('af'));$('aerr').textContent='';
 $('reset').onclick=()=>{F=seed();T=seedT();team();A=seedA().map(a=>({...a,...Object.fromEntries(XK.map((k,i)=>[k,EX[a.ap][i]||'']))}));A.forEach(a=>{a.u??=a.dono;a.ok??=true});cur='a';S={r:''};edit();save();history.replaceState(null,'','#entrar');fill(get());route()};
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 const IDS=['placa','modelo','cor','hora','oapto','oin','oout','aap','avg','adono','atel','aen','aet','aln','alt','acn','act','q',...TK];
-const start=d=>{if(d?.cur)cur=d.cur;if(d?.S)S=d.S;team();edit();aptos();const ea=A.find(a=>a.ap===d?.was);if(ea)edit(ea);fill(get());if(d?.G){G=d.G;guests();IDS.forEach(i=>{if(i in d.v)$(i).value=d.v[i]});$('nocar').checked=d.nc;$('car').hidden=d.nc}route()};
+const start=d=>{if(d?.cur)cur=d.cur;if(d?.S)S=d.S;team();if(F.length!==old)save();edit();aptos();const ea=A.find(a=>a.ap===d?.was);if(ea)edit(ea);fill(get());if(d?.G){G=d.G;guests();IDS.forEach(i=>{if(i in d.v)$(i).value=d.v[i]});$('nocar').checked=d.nc;$('car').hidden=d.nc}route()};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({cur,was,S,G:G.map(g=>({...g,d:''})),nc:$('nocar').checked,v:Object.fromEntries(IDS.map(i=>[i,$(i).value]))}));
 hot?.ready?hot.ready(start):start(hot?.data);
