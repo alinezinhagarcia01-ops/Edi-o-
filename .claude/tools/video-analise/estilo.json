@@ -32,7 +32,10 @@
     "tamanho": 86,
     "cor": "#FFFFFF",
     "cor_destaque": "#FFD27A",
-    "y_topo": 250
+    "y_topo": 250,
+    "y_topo_eu": 840,
+    "y_topo_dividida": 800,
+    "segundos": 7
   },
   "audio": {
     "voz": "highpass=f=85,afftdn=nr=10:nf=-38:tn=1,equalizer=f=260:t=q:w=1.1:g=-2,equalizer=f=3600:t=q:w=1:g=2,deesser=i=0.25,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2",

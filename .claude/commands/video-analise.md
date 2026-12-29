@@ -28,6 +28,12 @@ Pergunta generica ("O que a fama pode tirar de uma pessoa?") foi reprovada: sem 
 2. **Aponta para a tese**, nao so para o assunto do comeco do video.
 3. **O video entrega a promessa.** Pode provocar, mas nunca inventar fato sobre a pessoa (fim de carreira, briga, doenca).
 
+Se a pessoa preferir colocar a headline na hora de postar, apague a linha `"headline"` do projeto: o video sai sem ela.
+
+Modelo sugerido pela pessoa: **"O que o Leo, da dupla Victor e Leo, esta fazendo com a carreira dele?"** (curiosidade sobre a pessoa, em pergunta, sem afirmar nada falso).
+
+Ela fica **7 segundos** na tela (`segundos` no estilo, ou `"fim"` no projeto) e atravessa o corte do gancho para a fala. No gancho fica no topo; na pessoa em tela inteira, no peito. Deixe a pessoa em tela inteira ate a headline sair: na tela dividida ela cobriria um rosto.
+
 Ate 3 linhas de cerca de 27 letras. Um trecho entre `*asteriscos*` sai na cor de destaque. Ofereca 3 opcoes e recomende uma.
 
 ## Passo a passo

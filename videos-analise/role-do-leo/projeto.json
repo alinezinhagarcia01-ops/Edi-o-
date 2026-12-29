@@ -1,7 +1,6 @@
 {
  "titulo": "Role do Leo",
  "arquivo": "role-do-leo.mp4",
- "headline": {"texto": "Léo, da dupla Victor e Léo,\n*acabou com a sua desculpa*\npra não criar conteúdo"},
  "limpo_padrao": [0, 104, 388, 594],
  "cortes": [[7.85, 8.35], [35.48, 36.72], [56.2, 58.24]],
  "correcoes": {"Vitor": "Victor", "olha,@20.48": "olha", "muito,@34.96": "muito", "Com@36.44": "com", "montar@55.46": "montar,", "vestir@58.56": "vestir,", "para@59.72": "parar", "formato@78.26": "formato:", "experiência@25.94": "experiência.", "famosas,@11.70": "famosas,"},
@@ -10,9 +9,9 @@
   {"nota": "Gancho: Leo e o motorista cantam", "comp": "cena", "audio": true, "cenas": [
     {"ini": 244.85, "fim": 245.95, "foco": [250, 400]},
     {"ini": 249.2, "fim": 251.9, "foco": [230, 400]}]},
-  {"nota": "Abertura: limao na mao, piscina ao fundo", "comp": "eu", "fala": [0.55, 4.1]},
-  {"nota": "Duas coisas chamam a atencao", "comp": "dividida", "fala": [4.1, 7.85], "cenas": [
-    {"ini": 178.2, "fim": 181.9, "limpo": [0, 172, 444, 548], "foco": [222, 400], "ate": 5.8},
+  {"nota": "Abertura: limao na mao, piscina ao fundo", "comp": "eu", "fala": [0.55, 5.02]},
+  {"nota": "Duas coisas chamam a atencao", "comp": "dividida", "fala": [5.02, 7.85], "cenas": [
+    {"ini": 178.2, "fim": 181.9, "limpo": [0, 172, 444, 548], "foco": [222, 400], "ate": 6.45},
     {"ini": 28.3, "fim": 30.95, "foco": [235, 400]}]},
   {"nota": "M1: o sonho de ser famoso", "comp": "dividida", "fala": [8.35, 16.45], "cenas": [
     {"ini": 163.0, "fim": 166.95, "foco": [195, 505], "ate": 12.4},

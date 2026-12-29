@@ -494,9 +494,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
             srt.append(f"{i + 1}\n{st(a)} --> {st(b)}\n{' '.join(ws)}\n")
         h = self.p.get("headline")
         if h:
-            fim = h.get("fim") or (self.inicio_bloco[1] / self.fps if len(self.inicio_bloco) > 1 else 3)
-            linhas.append(f"Dialogue: 1,{ts(0)},{ts(fim)},H,,0,0,0,," + re.sub(r"\*(.+?)\*", lambda m: f"{{\\c{cor(T['cor_destaque'])}&}}{m[1]}{{\\c{cor(T['cor'])}&}}",
-                                                                                       h["texto"].replace("\n", "\\N")))
+            # a headline atravessa os cortes; em cada bloco vai para a altura que nao cobre o rosto
+            fim = min(h.get("fim") or T["segundos"], self.total / self.fps)
+            tx = re.sub(r"\*(.+?)\*", lambda m: f"{{\\c{cor(T['cor_destaque'])}&}}{m[1]}{{\\c{cor(T['cor'])}&}}",
+                        h["texto"].replace("\n", "\\N"))
+            ini = [q / self.fps for q in self.inicio_bloco] + [self.total / self.fps]
+            for b, a, z in zip(self.p["blocos"], ini, ini[1:]):
+                if a < fim:
+                    y = T["y_topo"] if b["comp"] == "cena" else T["y_topo_" + b["comp"]]
+                    linhas.append(f"Dialogue: 1,{ts(a)},{ts(min(z, fim))},H,,0,0,{y},,{tx}")
         (self.t / "legendas.ass").write_text("\n".join(linhas) + "\n", encoding="utf-8")
         s = self.d / "saida"; s.mkdir(exist_ok=True)
         (s / "legendas.srt").write_text("\n".join(srt), encoding="utf-8")
