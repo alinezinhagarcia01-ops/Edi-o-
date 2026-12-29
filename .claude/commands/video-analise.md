@@ -20,6 +20,16 @@ Exemplo completo e aprovado: `videos-analise/role-do-leo/projeto.json`. Leia ant
 
 Se os arquivos chegarem comprimidos (o `preparar` avisa), siga com a edicao e diga que o original pelo Google Drive ou pelo computador da mais nitidez. Na gravacao de tela isso pesa muito, porque o recorte amplia a imagem cerca de 3 vezes.
 
+## Headline
+
+Pergunta generica ("O que a fama pode tirar de uma pessoa?") foi reprovada: sem sal e sem ligacao com a tese. O padrao que funciona e **nome reconhecivel + afirmacao forte**, com tres testes:
+
+1. **Cita o artista** do jeito que o publico conhece ("Leo, da dupla Victor e Leo").
+2. **Aponta para a tese**, nao so para o assunto do comeco do video.
+3. **O video entrega a promessa.** Pode provocar, mas nunca inventar fato sobre a pessoa (fim de carreira, briga, doenca).
+
+Ate 3 linhas de cerca de 27 letras. Um trecho entre `*asteriscos*` sai na cor de destaque. Ofereca 3 opcoes e recomende uma.
+
 ## Passo a passo
 
 ```bash
@@ -87,6 +97,7 @@ Todos os tempos sao segundos dos **arquivos originais**. A aceleracao (1.1x, tom
 | `destaques` | poucas expressoes em cor de destaque (cerca de uma por ideia) |
 | `legenda`, `legenda_y` | legenda de uma fala da cena, e altura propria se cobrir um rosto |
 | `zoom` | 1.15 fecha o quadro. Use para quebrar um trecho longo em tela cheia |
+| `foco_eu` | com `zoom`, faz um plano de detalhe da gravacao da pessoa (maos, objeto) em volta do ponto `[x, y]` |
 | `aproximacao` | zoom lento e continuo. So nas frases centrais |
 
 Escreva as cenas de modo que uma linha seja uma cena, para a pessoa conseguir editar.
@@ -120,7 +131,8 @@ Fuja destes trechos: miniatura ao arrastar o video (a imagem congela), icone de 
 3. **Uma ou duas pausas** em que a cena fala sozinha (2 a 5 segundos), logo depois da frase que ela comprova. Nunca duas vozes ao mesmo tempo.
 4. **Nao mudar o sentido** das cenas nem apagar marca autoral do proprio conteudo.
 5. **Termina na ultima frase.** Sem vinheta.
-6. Sem icones, emojis, efeitos sonoros ou trilha, salvo pedido.
+6. **Mostrar o que a pessoa faz enquanto fala.** Ela costuma gravar em meio a rotina (preparando o terere, cozinhando, no carro). Rode `folha ... --fonte eu` e use a acao e o ambiente em tela inteira, principalmente nos primeiros 25 segundos, com um ou dois planos de detalhe. A tela dividida esconde isso. Se houver criancas ao fundo, mantenha o plano aberto; nao aproxime delas.
+7. Sem icones, emojis, efeitos sonoros ou trilha, salvo pedido.
 
 ## Conferencia antes de entregar
 

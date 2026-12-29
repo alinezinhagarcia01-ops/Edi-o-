@@ -1,7 +1,7 @@
 {
  "titulo": "Role do Leo",
  "arquivo": "role-do-leo.mp4",
- "headline": {"texto": "O que a fama pode tirar\nde uma pessoa?"},
+ "headline": {"texto": "Léo, da dupla Victor e Léo,\n*acabou com a sua desculpa*\npra não criar conteúdo"},
  "limpo_padrao": [0, 104, 388, 594],
  "cortes": [[7.85, 8.35], [35.48, 36.72], [56.2, 58.24]],
  "correcoes": {"Vitor": "Victor", "olha,@20.48": "olha", "muito,@34.96": "muito", "Com@36.44": "com", "montar@55.46": "montar,", "vestir@58.56": "vestir,", "para@59.72": "parar", "formato@78.26": "formato:", "experiência@25.94": "experiência.", "famosas,@11.70": "famosas,"},
@@ -10,20 +10,21 @@
   {"nota": "Gancho: Leo e o motorista cantam", "comp": "cena", "audio": true, "cenas": [
     {"ini": 244.85, "fim": 245.95, "foco": [250, 400]},
     {"ini": 249.2, "fim": 251.9, "foco": [230, 400]}]},
-  {"nota": "Abertura da analise", "comp": "dividida", "fala": [0.55, 7.85], "cenas": [
-    {"ini": 178.2, "fim": 181.9, "limpo": [0, 172, 444, 548], "foco": [222, 400], "ate": 4.7},
-    {"ini": 27.75, "fim": 30.95, "foco": [235, 400]}]},
-  {"nota": "M1: fama x vida comum", "comp": "dividida", "fala": [8.35, 19.95], "cenas": [
+  {"nota": "Abertura: limao na mao, piscina ao fundo", "comp": "eu", "fala": [0.55, 4.1]},
+  {"nota": "Duas coisas chamam a atencao", "comp": "dividida", "fala": [4.1, 7.85], "cenas": [
+    {"ini": 178.2, "fim": 181.9, "limpo": [0, 172, 444, 548], "foco": [222, 400], "ate": 5.8},
+    {"ini": 28.3, "fim": 30.95, "foco": [235, 400]}]},
+  {"nota": "M1: o sonho de ser famoso", "comp": "dividida", "fala": [8.35, 16.45], "cenas": [
     {"ini": 163.0, "fim": 166.95, "foco": [195, 505], "ate": 12.4},
-    {"ini": 5.35, "fim": 9.2, "limpo": [0, 172, 444, 548], "foco": [222, 470], "ate": 16.5},
-    {"ini": 132.36, "fim": 134.1, "foco": [195, 480], "ate": 18.5},
-    {"ini": 134.75, "fim": 136.7, "foco": [195, 330]}]},
+    {"ini": 5.35, "fim": 9.2, "limpo": [0, 172, 444, 548], "foco": [222, 470]}]},
+  {"nota": "M1: detalhe cortando o limao", "comp": "eu", "zoom": 1.7, "foco_eu": [440, 830], "fala": [16.45, 18.5]},
+  {"nota": "M1: 'uma pessoa comum' em tela inteira", "comp": "eu", "fala": [18.5, 19.95]},
   {"nota": "Pausa: 'Quem e voce?'", "comp": "cena", "audio": true, "cenas": [
     {"ini": 148.92, "fim": 149.95, "foco": [170, 330], "legenda": "Quem é você?", "legenda_y": 340},
     {"ini": 151.6, "fim": 154.1, "foco": [200, 400], "legenda": "Eu? Ah, eu sou um...", "legenda_y": 340},
     {"ini": 154.95, "fim": 156.75, "foco": [200, 400], "legenda": "ciclista perdido aí.", "legenda_y": 340}]},
-  {"nota": "M2: o ser humano por tras do artista", "comp": "dividida", "fala": [20.38, 32.2], "cenas": [
-    {"ini": 189.0, "fim": 191.5, "foco": [195, 320], "limpo": [0, 104, 388, 570], "ate": 22.6},
+  {"nota": "M2: 'E olha', limao e garrafa", "comp": "eu", "fala": [20.38, 22.6]},
+  {"nota": "M2: o ser humano por tras do artista", "comp": "dividida", "fala": [22.6, 32.2], "cenas": [
     {"ini": 55.0, "fim": 57.6, "limpo": [0, 172, 444, 548], "foco": [190, 430], "ate": 24.9},
     {"ini": 127.4, "fim": 129.5, "foco": [195, 300], "ate": 26.8},
     {"ini": 41.6, "fim": 44.2, "foco": [220, 400], "ate": 29.84},
@@ -33,11 +34,12 @@
     {"ini": 168.82, "fim": 169.55, "foco": [230, 400], "legenda": "Cantor precisa disso."},
     {"ini": 169.55, "fim": 171.45, "foco": [230, 400], "legenda": "Celebridade precisa disso."}]},
   {"nota": "M3: transicao para a visao estrategica", "comp": "eu", "fala": [32.66, 42.5]},
-  {"nota": "M4: paixao vira formato", "comp": "dividida", "fala": [42.52, 53.15], "cenas": [
+  {"nota": "M4: a paixao dele", "comp": "dividida", "fala": [42.52, 47.5], "cenas": [
     {"ini": 2.45, "fim": 4.0, "limpo": [0, 172, 444, 548], "foco": [222, 485], "ate": 43.8},
     {"ini": 62.15, "fim": 63.05, "limpo": [24, 104, 364, 594], "foco": [195, 430], "ate": 44.65},
-    {"ini": 111.4, "fim": 113.9, "limpo": [0, 172, 444, 548], "foco": [222, 420], "ate": 47.5},
-    {"ini": 136.1, "fim": 138.6, "foco": [195, 340], "ate": 49.8},
+    {"ini": 111.4, "fim": 113.9, "limpo": [0, 172, 444, 548], "foco": [222, 420]}]},
+  {"nota": "M4: 'parte da rotina', limao na garrafa", "comp": "eu", "zoom": 1.35, "foco_eu": [400, 640], "fala": [47.5, 49.8]},
+  {"nota": "M4: vira formato de conteudo", "comp": "dividida", "fala": [49.8, 53.15], "cenas": [
     {"ini": 262.8, "fim": 264.5, "limpo": [0, 172, 444, 604], "foco": [222, 775], "ate": 51.4},
     {"ini": 45.0, "fim": 46.9, "foco": [195, 430]}]},
   {"nota": "M5: quem precisa se montar para gravar", "comp": "eu", "fala": [53.72, 61.6]},

@@ -282,10 +282,10 @@ class Montagem:
         dur = pl["n"] / self.fps; ts = np.linspace(0, dur, max(2, int(dur / .25) + 1)); xs, ys = [], []
         for t in ts:
             fx, fy, fh = self.rosto(pl["eu"] + t * self.vel)
-            if b.get("foco_eu"):
-                fx, fy = b["foco_eu"]
             y = fy * esc - alt * ce["rosto_y_cheia" if cheia else "rosto_y_dividida"]
             y = min(y, (fy - fh * (.5 + ce["folga_cabeca"])) * esc)  # nunca cortar a cabeca (nem o bone)
+            if b.get("foco_eu"):  # plano de detalhe: centraliza no ponto pedido, sem seguir o rosto
+                fx, y = b["foco_eu"][0], b["foco_eu"][1] * esc - alt / 2
             xs.append(min(max(fx * esc - larg / 2, 0), lw - larg)); ys.append(min(max(y, 0), lh - alt))
         def expr(v):
             e = f"{v[-1]:.1f}"
@@ -495,7 +495,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
         h = self.p.get("headline")
         if h:
             fim = h.get("fim") or (self.inicio_bloco[1] / self.fps if len(self.inicio_bloco) > 1 else 3)
-            linhas.append(f"Dialogue: 1,{ts(0)},{ts(fim)},H,,0,0,0,," + h["texto"].replace("\n", "\\N"))
+            linhas.append(f"Dialogue: 1,{ts(0)},{ts(fim)},H,,0,0,0,," + re.sub(r"\*(.+?)\*", lambda m: f"{{\\c{cor(T['cor_destaque'])}&}}{m[1]}{{\\c{cor(T['cor'])}&}}",
+                                                                                       h["texto"].replace("\n", "\\N")))
         (self.t / "legendas.ass").write_text("\n".join(linhas) + "\n", encoding="utf-8")
         s = self.d / "saida"; s.mkdir(exist_ok=True)
         (s / "legendas.srt").write_text("\n".join(srt), encoding="utf-8")
