@@ -1,1 +1,7 @@
 node_modules/
+.claude/tools/video-analise/venv/
+.claude/tools/video-analise/modelos/
+__pycache__/
+videos-analise/*/brutos/
+videos-analise/*/trabalho/
+videos-analise/*/saida/*.mp4

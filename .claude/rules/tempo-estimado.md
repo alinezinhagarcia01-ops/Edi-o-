@@ -147,6 +147,16 @@
 
 ---
 
+## Vídeo de Análise (/video-analise)
+
+| Operação | Tempo estimado | Unidade |
+|----------|----------------|---------|
+| Preparar os dois vídeos (normalizar, transcrever, achar pausas e rostos) | 2 a 4 minutos | minutos |
+| Montar a prévia (vídeo de cerca de 90 segundos) | cerca de 60 segundos | segundos |
+| Renderizar o vídeo final | cerca de 90 segundos | segundos |
+
+---
+
 ## Quando atualizar este arquivo
 
 Atualize a faixa de tempo sempre que observar que uma operação demorou consistentemente fora da faixa registrada. Regra: se a operação demorou mais de 50% acima do limite superior, ajuste a faixa para cima. Se ficou abaixo do limite inferior em 3 execuções seguidas, ajuste para baixo.

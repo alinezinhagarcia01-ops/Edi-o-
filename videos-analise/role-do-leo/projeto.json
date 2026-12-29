@@ -1,0 +1,62 @@
+{
+ "titulo": "Role do Leo",
+ "arquivo": "role-do-leo.mp4",
+ "headline": {"texto": "O que a fama pode tirar\nde uma pessoa?"},
+ "limpo_padrao": [0, 104, 388, 594],
+ "cortes": [[7.85, 8.35], [35.48, 36.72], [56.2, 58.24]],
+ "correcoes": {"Vitor": "Victor", "olha,@20.48": "olha", "muito,@34.96": "muito", "Com@36.44": "com", "montar@55.46": "montar,", "vestir@58.56": "vestir,", "para@59.72": "parar", "formato@78.26": "formato:", "experiência@25.94": "experiência.", "famosas,@11.70": "famosas,"},
+ "destaques": ["pessoa comum", "ser humano", "paixão dele", "formato de conteúdo", "dentro da rotina", "uma paixão", "essência", "conexão", "constância", "na mente das pessoas"],
+ "blocos": [
+  {"nota": "Gancho: Leo e o motorista cantam", "comp": "cena", "audio": true, "cenas": [
+    {"ini": 244.85, "fim": 245.95, "foco": [250, 400]},
+    {"ini": 249.2, "fim": 251.9, "foco": [230, 400]}]},
+  {"nota": "Abertura da analise", "comp": "dividida", "fala": [0.55, 7.85], "cenas": [
+    {"ini": 178.2, "fim": 181.9, "limpo": [0, 172, 444, 548], "foco": [222, 400], "ate": 4.7},
+    {"ini": 27.75, "fim": 30.95, "foco": [235, 400]}]},
+  {"nota": "M1: fama x vida comum", "comp": "dividida", "fala": [8.35, 19.95], "cenas": [
+    {"ini": 163.0, "fim": 166.95, "foco": [195, 505], "ate": 12.4},
+    {"ini": 5.35, "fim": 9.2, "limpo": [0, 172, 444, 548], "foco": [222, 470], "ate": 16.5},
+    {"ini": 132.36, "fim": 134.1, "foco": [195, 480], "ate": 18.5},
+    {"ini": 134.75, "fim": 136.7, "foco": [195, 330]}]},
+  {"nota": "Pausa: 'Quem e voce?'", "comp": "cena", "audio": true, "cenas": [
+    {"ini": 148.92, "fim": 149.95, "foco": [170, 330], "legenda": "Quem é você?", "legenda_y": 340},
+    {"ini": 151.6, "fim": 154.1, "foco": [200, 400], "legenda": "Eu? Ah, eu sou um...", "legenda_y": 340},
+    {"ini": 154.95, "fim": 156.75, "foco": [200, 400], "legenda": "ciclista perdido aí.", "legenda_y": 340}]},
+  {"nota": "M2: o ser humano por tras do artista", "comp": "dividida", "fala": [20.38, 32.2], "cenas": [
+    {"ini": 189.0, "fim": 191.5, "foco": [195, 320], "limpo": [0, 104, 388, 570], "ate": 22.6},
+    {"ini": 55.0, "fim": 57.6, "limpo": [0, 172, 444, 548], "foco": [190, 430], "ate": 24.9},
+    {"ini": 127.4, "fim": 129.5, "foco": [195, 300], "ate": 26.8},
+    {"ini": 41.6, "fim": 44.2, "foco": [220, 400], "ate": 29.84},
+    {"ini": 82.2, "fim": 84.9, "foco": [250, 350]}]},
+  {"nota": "Pausa: 'Celebridade precisa disso'", "comp": "cena", "audio": true, "cenas": [
+    {"ini": 167.93, "fim": 168.82, "foco": [260, 400], "legenda": "Agora eu fiquei feliz."},
+    {"ini": 168.82, "fim": 169.55, "foco": [230, 400], "legenda": "Cantor precisa disso."},
+    {"ini": 169.55, "fim": 171.45, "foco": [230, 400], "legenda": "Celebridade precisa disso."}]},
+  {"nota": "M3: transicao para a visao estrategica", "comp": "eu", "fala": [32.66, 42.5]},
+  {"nota": "M4: paixao vira formato", "comp": "dividida", "fala": [42.52, 53.15], "cenas": [
+    {"ini": 2.45, "fim": 4.0, "limpo": [0, 172, 444, 548], "foco": [222, 485], "ate": 43.8},
+    {"ini": 62.15, "fim": 63.05, "limpo": [24, 104, 364, 594], "foco": [195, 430], "ate": 44.65},
+    {"ini": 111.4, "fim": 113.9, "limpo": [0, 172, 444, 548], "foco": [222, 420], "ate": 47.5},
+    {"ini": 136.1, "fim": 138.6, "foco": [195, 340], "ate": 49.8},
+    {"ini": 262.8, "fim": 264.5, "limpo": [0, 172, 444, 604], "foco": [222, 775], "ate": 51.4},
+    {"ini": 45.0, "fim": 46.9, "foco": [195, 430]}]},
+  {"nota": "M5: quem precisa se montar para gravar", "comp": "eu", "fala": [53.72, 61.6]},
+  {"nota": "M5: rotina nova (mais fechado)", "comp": "eu", "zoom": 1.15, "fala": [61.6, 67.2]},
+  {"nota": "M5: como o Leo faz", "comp": "dividida", "fala": [67.7, 70.4], "cenas": [
+    {"ini": 185.8, "fim": 188.7, "foco": [230, 420], "limpo": [0, 104, 388, 570]}]},
+  {"nota": "M5: mensagem principal", "comp": "eu", "aproximacao": 0.07, "fala": [70.4, 75.1]},
+  {"nota": "M6: um unico formato", "comp": "dividida", "fala": [75.85, 79.2], "cenas": [
+    {"ini": 57.5, "fim": 60.95, "limpo": [0, 172, 444, 548], "foco": [250, 430]}]},
+  {"nota": "M6: paixao, essencia, conexao", "comp": "cena", "fala": [79.2, 82.95], "cenas": [
+    {"ini": 182.6, "fim": 183.65, "limpo": [0, 172, 444, 548], "foco": [222, 430], "ate": 80.2},
+    {"ini": 87.75, "fim": 88.9, "foco": [280, 380], "ate": 81.55},
+    {"ini": 210.6, "fim": 212.8, "foco": [195, 420], "limpo": [0, 104, 388, 570]}]},
+  {"nota": "M6: constancia, varios encontros", "comp": "dividida", "fala": [82.95, 87.6], "cenas": [
+    {"ini": 6.4, "fim": 7.9, "limpo": [0, 172, 444, 548], "foco": [222, 440], "ate": 84.1},
+    {"ini": 113.3, "fim": 114.3, "limpo": [0, 172, 444, 548], "foco": [222, 450], "ate": 84.95},
+    {"ini": 199.0, "fim": 201.0, "foco": [240, 450], "limpo": [0, 104, 388, 570], "ate": 86.0},
+    {"ini": 270.45, "fim": 271.95, "foco": [195, 400], "limpo": [18, 104, 370, 594]}]},
+  {"nota": "M7: complexidade x constancia", "comp": "eu", "fala": [87.6, 94.2]},
+  {"nota": "M7: conclusao", "comp": "eu", "zoom": 1.15, "aproximacao": 0.04, "fala": [94.2, 101.36]}
+ ]
+}

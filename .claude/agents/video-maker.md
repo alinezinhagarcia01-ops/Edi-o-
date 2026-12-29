@@ -109,6 +109,8 @@ Para Reels orgânico, com o roteiro pronto:
 
 → /video-heygen    se você não quer aparecer (avatar fala por você)
 → grave você mesmo (o roteiro já está pronto)
+→ /video-analise   se você gravou uma análise e tem uma gravação de tela com cenas
+                   de um artista, empresário ou marca (tela dividida, com legendas)
 ```
 
 ---

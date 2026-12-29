@@ -1,0 +1,47 @@
+{
+  "_sobre": "Identidade visual do formato. Vale para todos os videos. Para mudar so um video, use a chave 'estilo' do projeto.json.",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 30,
+  "velocidade": 1.1,
+  "divisao": 0.5,
+  "eu": {
+    "zoom_dividida": 1.0,
+    "rosto_y_dividida": 0.30,
+    "zoom_cheia": 1.0,
+    "rosto_y_cheia": 0.27,
+    "folga_cabeca": 0.33,
+    "filtro": "eq=contrast=1.03:saturation=1.04"
+  },
+  "cena": {
+    "filtro_antes": "hqdn3d=1.5:1.5:3:3",
+    "filtro_depois": "unsharp=5:5:0.45:5:5:0"
+  },
+  "legenda": {
+    "fonte": "Inter SemiBold",
+    "tamanho": 60,
+    "cor": "#FFFFFF",
+    "cor_destaque": "#FFD27A",
+    "y_base": 1600,
+    "margem_lateral": 130,
+    "max_letras_linha": 25,
+    "max_segundos": 3.2
+  },
+  "headline": {
+    "fonte": "Inter ExtraBold",
+    "tamanho": 80,
+    "cor": "#FFFFFF",
+    "y_topo": 270
+  },
+  "audio": {
+    "voz": "highpass=f=85,afftdn=nr=10:nf=-38:tn=1,equalizer=f=260:t=q:w=1.1:g=-2,equalizer=f=3600:t=q:w=1:g=2,deesser=i=0.25,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2",
+    "cena": "highpass=f=110,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150",
+    "voz_lufs": -16,
+    "cena_lufs": -17,
+    "final_lufs": -14
+  },
+  "pausas": {
+    "minimo": 0.30,
+    "sobra": 0.10
+  }
+}
