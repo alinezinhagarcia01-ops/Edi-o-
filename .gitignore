@@ -6,3 +6,5 @@ videos-analise/*/brutos/
 videos-analise/*/trabalho/
 videos-analise/*/saida/*.mp4
 videos-analise/*/saida/*.png
+videos-analise/*/imagens/
+videos-analise/*/*.zip
