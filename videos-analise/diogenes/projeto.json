@@ -1,0 +1,632 @@
+{
+ "titulo": "Diogenes: viver antes de virar titular",
+ "arquivo": "diogenes.mp4",
+ "limpo_padrao": [
+  420,
+  0,
+  1080,
+  1920
+ ],
+ "cortes": [
+  [
+   36.9,
+   49.98
+  ],
+  [
+   62.0,
+   65.25
+  ],
+  [
+   83.1,
+   92.68
+  ]
+ ],
+ "correcoes": {
+  "é@6.98": "",
+  "lanche@12.08": "lancha",
+  "igual@5.92": "Igual",
+  "sua@14.34": "sua",
+  "eles@28.66": "Eles",
+  "aqui,@36.58": "aqui.",
+  "e@50.06": "E",
+  "aqui@53.10": "aqui,",
+  "Vendo@53.38": "vendo",
+  "enfim@54.24": "enfim.",
+  "Para@57.24": "para",
+  "conseguiu@58.86": "conseguiu.",
+  "ali@61.68": "ali.",
+  "acontecendo@66.54": "acontecendo.",
+  "jornada@68.66": "jornada.",
+  "jogo@69.72": "jogo.",
+  "almejo@72.08": "almejo.",
+  "Perto@75.06": "perto",
+  "Há@77.34": "há",
+  "tempo@77.88": "tempo:",
+  "Avó,@78.30": "avó,",
+  "primo@82.76": "primo.",
+  "Esteja@93.32": "E esteja",
+  "ano@99.08": "ano.",
+  "não@102.76": "não.",
+  "não@106.00": "não,",
+  "essas@106.22": "essas",
+  "agora@108.68": "agora.",
+  "então@109.16": "Então",
+  "pouquinho@112.76": "pouquinho,",
+  "pelo@113.84": "",
+  "menos@114.60": "pelo menos",
+  "família,@4.56": "família.",
+  "eles@115.72": "eles.",
+  "não@116.78": "Não",
+  "isso@120.78": "isso.",
+  "que@121.98": "Que",
+  "abençoe@122.86": "abençoe,",
+  "paz@125.18": "paz,",
+  "ficou@130.52": "ficou.",
+  "meus@132.06": "Meus"
+ },
+ "destaques": [
+  "25 anos",
+  "preso nesse celular",
+  "a jornada",
+  "já estava acontecendo",
+  "pode ser que não",
+  "estão aí agora",
+  "virar titulares",
+  "viver tudo isso"
+ ],
+ "blocos": [
+  {
+   "nota": "Gancho: goleiro do Santos / com a familia",
+   "comp": "cena",
+   "fala": [
+    0.55,
+    5.45
+   ],
+   "cenas": [
+    {
+     "nota": "d-bola",
+     "ini": 59.02,
+     "fim": 63.96,
+     "limpo": [
+      192,
+      0,
+      1536,
+      1920
+     ],
+     "foco": [
+      1070,
+      960
+     ],
+     "ate": 2.42
+    },
+    {
+     "nota": "d-viagem",
+     "ini": 99.02,
+     "fim": 103.96,
+     "limpo": [
+      234,
+      0,
+      1452,
+      1920
+     ],
+     "foco": [
+      1040,
+      960
+     ],
+     "ate": 4.1
+    },
+    {
+     "nota": "d-lancha",
+     "ini": 89.02,
+     "fim": 93.96,
+     "limpo": [
+      313,
+      0,
+      1294,
+      1920
+     ],
+     "foco": [
+      876,
+      960
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Igual eu, talvez igual voce",
+   "comp": "eu",
+   "fala": [
+    5.5,
+    8.5
+   ]
+  },
+  {
+   "nota": "25 anos / acidente",
+   "comp": "cena",
+   "fala": [
+    8.5,
+    16.8
+   ],
+   "cenas": [
+    {
+     "nota": "d-luvas",
+     "ini": 74.02,
+     "fim": 78.96,
+     "limpo": [
+      192,
+      0,
+      1536,
+      1920
+     ],
+     "foco": [
+      1027,
+      960
+     ],
+     "ate": 10.8
+    },
+    {
+     "nota": "d-pb",
+     "ini": 84.02,
+     "fim": 88.96,
+     "limpo": [
+      192,
+      0,
+      1536,
+      1920
+     ],
+     "foco": [
+      935,
+      960
+     ],
+     "ate": 14.2
+    },
+    {
+     "nota": "d-close",
+     "ini": 79.02,
+     "fim": 83.96,
+     "limpo": [
+      0,
+      420,
+      1920,
+      1080
+     ],
+     "foco": [
+      800,
+      960
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Essa noticia me pegou",
+   "comp": "eu",
+   "fala": [
+    16.8,
+    20.0
+   ]
+  },
+  {
+   "nota": "Campo Grande, mae, sobrinhos, avos e tios",
+   "comp": "cena",
+   "fala": [
+    20.0,
+    29.2
+   ],
+   "cenas": [
+    {
+     "nota": "arara",
+     "ini": 56.52,
+     "fim": 58.96,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ],
+     "ate": 22.68
+    },
+    {
+     "nota": "mae-ri",
+     "ini": 3.22,
+     "fim": 4.86,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ],
+     "ate": 24.36
+    },
+    {
+     "nota": "carrinhos",
+     "ini": 21.52,
+     "fim": 26.16,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ],
+     "ate": 25.5
+    },
+    {
+     "nota": "mesa",
+     "ini": 16.32,
+     "fim": 21.16,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "A rotina deles",
+   "comp": "cena",
+   "fala": [
+    29.2,
+    34.0
+   ],
+   "cenas": [
+    {
+     "nota": "mae-corta",
+     "ini": 0.32,
+     "fim": 2.46,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ],
+     "ate": 31.6
+    },
+    {
+     "nota": "cozinha",
+     "ini": 38.12,
+     "fim": 40.86,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Os dias voando / sabe onde eu estou?",
+   "comp": "eu",
+   "fala": [
+    34.0,
+    52.0
+   ]
+  },
+  {
+   "nota": "Preso no celular",
+   "comp": "cena",
+   "fala": [
+    52.0,
+    54.6
+   ],
+   "cenas": [
+    {
+     "nota": "tablet",
+     "ini": 41.72,
+     "fim": 44.16,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "enfim",
+   "comp": "eu",
+   "fala": [
+    54.6,
+    55.2
+   ]
+  },
+  {
+   "nota": "Esperou anos / virou titular",
+   "comp": "cena",
+   "fala": [
+    55.2,
+    59.9
+   ],
+   "cenas": [
+    {
+     "nota": "d-copinha",
+     "ini": 69.02,
+     "fim": 73.96,
+     "limpo": [
+      0,
+      251,
+      1920,
+      1418
+     ],
+     "foco": [
+      1027,
+      960
+     ],
+     "ate": 57.45
+    },
+    {
+     "nota": "d-escudo",
+     "ini": 64.02,
+     "fim": 68.96,
+     "limpo": [
+      192,
+      0,
+      1536,
+      1920
+     ],
+     "foco": [
+      1190,
+      960
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "A vida dele nao comecou ali",
+   "comp": "cena",
+   "fala": [
+    59.9,
+    62.0
+   ],
+   "cenas": [
+    {
+     "nota": "d-luvas",
+     "ini": 76.02,
+     "fim": 78.96,
+     "limpo": [
+      192,
+      0,
+      1536,
+      1920
+     ],
+     "foco": [
+      1027,
+      960
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Ela ja estava acontecendo",
+   "comp": "eu",
+   "fala": [
+    65.25,
+    67.3
+   ]
+  },
+  {
+   "nota": "A jornada / nao e o jogo",
+   "comp": "cena",
+   "fala": [
+    67.3,
+    70.2
+   ],
+   "cenas": [
+    {
+     "nota": "carrinhos",
+     "ini": 22.82,
+     "fim": 26.16,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ],
+     "ate": 69.3
+    },
+    {
+     "nota": "futebol",
+     "ini": 32.82,
+     "fim": 35.66,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Nao e o objetivo",
+   "comp": "eu",
+   "fala": [
+    70.2,
+    75.4
+   ],
+   "aproximacao": 0.06
+  },
+  {
+   "nota": "Perto de alguem que nao via",
+   "comp": "cena",
+   "fala": [
+    75.4,
+    83.1
+   ],
+   "cenas": [
+    {
+     "nota": "mae-almoco",
+     "ini": 6.92,
+     "fim": 11.86,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ],
+     "ate": 78.4
+    },
+    {
+     "nota": "cozinha",
+     "ini": 39.32,
+     "fim": 40.86,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ],
+     "ate": 79.95
+    },
+    {
+     "nota": "mae-aquario",
+     "ini": 94.02,
+     "fim": 98.96,
+     "limpo": [
+      240,
+      0,
+      1440,
+      1920
+     ],
+     "foco": [
+      1027,
+      960
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Deixando passar",
+   "comp": "eu",
+   "fala": [
+    92.68,
+    97.45
+   ],
+   "zoom": 1.12
+  },
+  {
+   "nota": "Daqui seis meses, um ano",
+   "comp": "cena",
+   "fala": [
+    97.45,
+    99.85
+   ],
+   "cenas": [
+    {
+     "nota": "futebol",
+     "ini": 27.22,
+     "fim": 35.66,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Pode ser que nao / boas ou nao",
+   "comp": "eu",
+   "fala": [
+    99.85,
+    107.05
+   ]
+  },
+  {
+   "nota": "Essas pessoas estao ai agora",
+   "comp": "cena",
+   "fala": [
+    107.05,
+    109.15
+   ],
+   "cenas": [
+    {
+     "nota": "mesa",
+     "ini": 18.62,
+     "fim": 21.16,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Largar o celular",
+   "comp": "eu",
+   "fala": [
+    109.15,
+    114.68
+   ]
+  },
+  {
+   "nota": "Ficar um tempo com eles",
+   "comp": "cena",
+   "fala": [
+    114.68,
+    116.7
+   ],
+   "cenas": [
+    {
+     "nota": "sogro",
+     "ini": 11.92,
+     "fim": 13.56,
+     "limpo": [
+      420,
+      0,
+      1080,
+      1920
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Nao vamos esperar virar titulares",
+   "comp": "eu",
+   "fala": [
+    116.7,
+    122.05
+   ],
+   "aproximacao": 0.07
+  },
+  {
+   "nota": "Que Deus abencoe / paz",
+   "comp": "cena",
+   "fala": [
+    122.05,
+    126.5
+   ],
+   "cenas": [
+    {
+     "nota": "d-pb",
+     "ini": 84.32,
+     "fim": 88.96,
+     "limpo": [
+      192,
+      0,
+      1536,
+      1920
+     ],
+     "foco": [
+      935,
+      960
+     ]
+    }
+   ]
+  },
+  {
+   "nota": "Sentimentos a familia",
+   "comp": "eu",
+   "fala": [
+    126.5,
+    135.78
+   ],
+   "zoom": 1.06
+  }
+ ]
+}
