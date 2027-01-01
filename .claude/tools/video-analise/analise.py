@@ -320,7 +320,9 @@ class Montagem:
         elif comp == "cena":
             cena(W, H, "v")
         elif comp == "dividida":
-            cena(W, self.h1, "a"); eu(W, H - self.h1, "b"); filt.append("[a][b]vstack[v]")
+            cena(W, self.h1, "a"); eu(W, H - self.h1, "b"); sb = self.e["legenda"].get("sombra_dividida", 0)  # degrade escuro atras da legenda da emenda
+            filt.append("[a]" + (",".join(f"drawbox=x=0:y={self.h1 - sb + k}:w=iw:h=8:color=black@{min(.9, 1.6 * k / sb):.2f}:t=fill"
+                                          for k in range(0, sb, 8)) or "null") + "[as];[as][b]vstack[v]")
         else:
             sys.exit(f"Composicao desconhecida: {comp}")
         chave = json.dumps([ent, filt, n, self.previa]) + "".join(str((self.t / f).stat().st_mtime_ns) for f, _ in ent)
@@ -426,7 +428,14 @@ class Montagem:
             while j:
                 i = de[j]; g.append((f[i][1], f[j - 1][2], [x[0] for x in f[i:j]])); j = i
             out += g[::-1]
-        out = [(*x, None) for x in out] + [(a, b, t.split(), y) for a, b, t, y in getattr(self, "extra", [])]
+        # opcional: na tela dividida, legenda na emenda dos quadros (rosto muito perto da camera nao fica coberto)
+        div, pos = [], 0
+        for pl in self.planos:
+            if pl["comp"] == "dividida" and L.get("y_dividida"):
+                div.append((pos / self.fps, (pos + pl["n"]) / self.fps))
+            pos += pl["n"]
+        alt = lambda a: L["y_dividida"] if any(i - .05 <= a < f - .05 for i, f in div) else None
+        out = [(*x, alt(x[0])) for x in out] + [(a, b, t.split(), y) for a, b, t, y in getattr(self, "extra", [])]
         out.sort(key=lambda x: x[0])
         # segura a legenda ate a proxima quando o intervalo e curto (evita piscar)
         r = []
